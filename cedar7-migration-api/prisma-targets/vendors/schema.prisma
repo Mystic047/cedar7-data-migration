@@ -1,0 +1,205 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"}
+
+model Vendor {
+  vendorNo      Int       @id @default(autoincrement()) @map("vendor_no")
+  vendorCode    String    @map("vendor_code")
+  vendorName    String    @map("vendor_name")
+  address       String?   @map("address")
+  phone         String?   @map("phone")
+  fax           String?   @map("fax")
+  email         String?   @map("email")
+  url           String?   @map("url")
+  isActive      Boolean   @default(true) @map("is_active")
+  siteNo        Int?      @map("site_no")
+  companyNo     Int?      @map("company_no")
+  createdBy     Int?      @map("created_by")
+  createdDate   DateTime? @map("created_date")
+  updatedBy     Int?      @map("updated_by")
+  updatedDate   DateTime? @map("updated_date")
+  deletedBy     Int?      @map("deleted_by")
+  deletedDate   DateTime? @map("delete_date")
+
+  site          Site?     @relation(fields: [siteNo], references: [siteNo])
+  company       Company?  @relation(fields: [companyNo], references: [companyNo])
+
+  contracts     Contract[]
+  vendorPersons VendorPerson[]
+
+  @@map("vendor")
+}
+
+model VendorPerson {
+  vendorPersonNo   Int       @id @default(autoincrement()) @map("vendor_person_no")
+  vendorPersonCode String?   @map("vendor_person_code")
+  vendorPersonName String?   @map("vendor_person_name")
+  title            String?   @map("title")
+  phone            String?   @map("phone")
+  fax              String?   @map("fax")
+  email            String?   @map("email")
+  isActive         Boolean   @default(true) @map("is_active")
+  siteNo           Int?      @map("site_no")
+  companyNo        Int?      @map("company_no")
+  createdBy        Int?      @map("created_by")
+  createdDate      DateTime? @map("created_date")
+  updatedBy        Int?      @map("updated_by")
+  updatedDate      DateTime? @map("updated_date")
+  deletedBy        Int?      @map("deleted_by")
+  deletedDate      DateTime? @map("deleted_date")
+  vendorNo         Int       @map("vendor_no")
+
+  vendor           Vendor    @relation(fields: [vendorNo], references: [vendorNo])
+  site             Site?     @relation(fields: [siteNo], references: [siteNo])
+  company          Company?  @relation(fields: [companyNo], references: [companyNo])
+  contracts        Contract[]
+
+  @@map("vendor_person")
+}
+
+model Contract {
+  contrNo         Int       @id @default(autoincrement()) @map("contr_no")
+  contrCode       String?   @map("contr_code")
+  contrName       String?   @map("contr_name")
+  contrRef        String?   @map("contr_ref")
+  contrTypeNo     Int?      @map("contr_type_no")
+  deptNo          Int?      @map("dept_no")
+  vendorNo        Int?      @map("vendor_no")
+  vendorPersonNo  Int?      @map("vendor_person_no")
+  contrDate       DateTime? @map("contr_date")
+  contrStart      DateTime? @map("contr_start")
+  contrFinish     DateTime? @map("contr_finish")
+  contrAmount     Float?    @map("contr_amount")
+  contrDoc        String?   @map("contr_doc")
+  note            String?   @map("note")
+  contrActive     Boolean?  @map("contr_active")
+  isActive        Boolean?  @default(true) @map("is_active")
+  createdBy       Int?      @map("created_by")
+  createdDate     DateTime? @default(now()) @map("created_date")
+  updatedBy       Int?      @map("updated_by")
+  updatedDate     DateTime? @updatedAt @map("updated_date")
+  deletedBy       Int?      @map("deleted_by")
+  deletedDate     DateTime? @map("deleted_date")
+  siteNo          Int?      @map("site_no")
+  companyNo       Int?      @map("company_no")
+
+  contractType    ContractType? @relation(fields: [contrTypeNo], references: [contrTypeNo])
+  department      Dept?         @relation(fields: [deptNo], references: [deptNo])
+  vendor          Vendor?       @relation(fields: [vendorNo], references: [vendorNo])
+  vendorPerson    VendorPerson? @relation(fields: [vendorPersonNo], references: [vendorPersonNo])
+  site            Site?         @relation(fields: [siteNo], references: [siteNo])
+  company         Company?      @relation(fields: [companyNo], references: [companyNo])
+  attachments     ContractAttach[]
+
+  @@map("contract")
+}
+
+model ContractAttach {
+  contractAttachNo Int       @id @default(autoincrement()) @map("contract_attach_no")
+  contrNo          Int?      @map("contract_no")
+  fileType         String?   @map("file_type")
+  docName          String?   @map("doc_name")
+  extension        String?   @map("extension")
+  url              String?   @map("url")
+  size             Int?      @map("size")
+  attachType       String?   @map("attach_type")
+  createdDate      DateTime? @default(now()) @map("created_date")
+  createdBy        Int?      @map("created_by")
+  updatedDate      DateTime? @updatedAt @map("updated_date")
+  updatedBy        Int?      @map("updated_by")
+  deletedDate      DateTime? @map("deleted_date")
+  deletedBy        Int?      @map("deleted_by")
+
+  contract Contract? @relation(fields: [contrNo], references: [contrNo])
+
+  @@map("contract_attach")
+}
+
+model ContractType {
+  contrTypeNo   Int       @id @default(autoincrement()) @map("contr_type_no")
+  contrTypeCode String?   @map("contr_type_code")
+  contrTypeName String?   @map("contr_type_name")
+  isActive      Boolean?  @map("is_active")
+  createdBy     Int?      @map("created_by")
+  createdDate   DateTime? @default(now()) @map("created_date")
+  updatedBy     Int?      @map("updated_by")
+  updatedDate   DateTime? @updatedAt @map("updated_date")
+  deletedBy     Int?      @map("deleted_by")
+  deletedDate   DateTime? @map("deleted_date")
+  siteNo        Int?      @map("site_no")
+  companyNo     Int?      @map("company_no")
+
+  contracts     Contract[]
+  site          Site?     @relation(fields: [siteNo], references: [siteNo])
+  company       Company?  @relation(fields: [companyNo], references: [companyNo])
+
+  @@map("contract_type")
+}
+
+model ExpenseType {
+  expenseTypeNo         Int       @id @default(autoincrement()) @map("expense_type_no")
+  expenseTypeCode       String?   @map("expense_type_code")
+  expenseTypeName       String?   @map("expense_type_name")
+  expenseTypeParent     Int?   @map("expense_type_parent")
+  isActive              Boolean?  @map("is_active")
+  siteNo                Int?      @map("site_no")
+  companyNo             Int?      @map("company_no")
+  createdBy             Int?      @map("created_by")
+  createdDate           DateTime? @default(now()) @map("created_date")
+  updatedBy             Int?      @map("updated_by")
+  updatedDate           DateTime? @updatedAt @map("updated_date")
+  deletedBy             Int?      @map("deleted_by")
+  deletedDate           DateTime? @map("deleted_date")
+
+
+  site          Site?     @relation(fields: [siteNo], references: [siteNo])
+  company       Company?  @relation(fields: [companyNo], references: [companyNo])
+
+  @@map("expense_type")
+}
+
+model Dept {
+  deptNo     Int     @id @map("dept_no")
+  deptCode   String? @map("dept_code")
+  deptName   String? @map("dept_name")
+  siteNo     Int?    @map("site_no")
+  companyNo  Int?    @map("company_no")
+
+  contracts  Contract[]
+
+  @@map("dept")
+}
+
+model Site {
+  siteNo    Int     @id @map("site_no")
+  siteCode  String? @map("site_code")
+  siteName  String? @map("site_name")
+
+  contracts Contract[]
+  expensetype ExpenseType[]
+  contractTypes ContractType[]
+  vendors       Vendor[]
+  vendorPersons VendorPerson[]
+
+  @@map("site")
+}
+
+model Company {
+  companyNo   Int     @id @map("company_no")
+  companyCode String? @map("company_code")
+  companyName String? @map("company_name")
+
+  contracts   Contract[]
+  expensetype ExpenseType[]
+  contractTypes ContractType[]
+  vendors       Vendor[]
+  vendorPersons VendorPerson[]
+
+  @@map("company")
+}
+

@@ -1,0 +1,573 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"}
+
+// ──────────────────────────────────────────────────────────────
+// Inspection Attachment
+// ──────────────────────────────────────────────────────────────
+
+model InspAttach {
+  inspAttachNo Int       @id @default(autoincrement()) @map("insp_attach_no")
+  inspNo       Int?      @map("insp_no")
+  fileType     String?   @map("file_type") @db.VarChar(255)
+  docName      String?   @map("doc_name") @db.VarChar(255)
+  extension    String?   @map("extension") @db.VarChar(255)
+  url          String    @map("url") @db.VarChar(1000)
+  size         Int?      @map("size")
+  siteNo       Int?      @map("site_no")
+  attachType   String?   @map("attach_type") @db.VarChar(20)
+  companyNo    Int?      @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("insp_attach")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Inspection Detail
+// ──────────────────────────────────────────────────────────────
+
+model InspDetail {
+  inspItemNo Int       @id @default(autoincrement()) @map("insp_item_no")
+  inspItem   Int?      @map("insp_item")
+  inspNo     Int?      @map("insp_no")
+  inspUnitNo Int?      @map("insp_unit_no")
+  isActive   Boolean   @default(false) @map("is_active")
+  siteNo     Int       @map("site_no")
+  companyNo  Int?      @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("insp_detail")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Inspection Head (Template)
+// ──────────────────────────────────────────────────────────────
+
+model InspHead {
+  inspNo     Int       @id @default(autoincrement()) @map("insp_no")
+  inspCode   String    @map("insp_code") @db.VarChar(15)
+  inspName   String?   @map("insp_name") @db.VarChar(60)
+  inspEqType Int?      @map("insp_eq_type")
+  inspDesc   String?   @map("insp_desc") @db.VarChar(250)
+  inspRemark String?   @map("insp_remark") @db.VarChar(60)
+  isActive   Boolean   @default(true) @map("is_active")
+  siteNo     Int?      @map("site_no")
+  companyNo  Int?      @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("insp_head")
+}
+
+model ReadInspHead {
+  inspNo     Int       @id @map("insp_no")
+  inspCode   String    @map("insp_code") @db.VarChar(15)
+  inspName   String?   @map("insp_name") @db.VarChar(60)
+  inspEqType Int?      @map("insp_eq_type")
+  inspDesc   String?   @map("insp_desc") @db.VarChar(250)
+  inspRemark String?   @map("insp_remark") @db.VarChar(60)
+  isActive   Boolean   @default(true) @map("is_active")
+  siteNo     Int?      @map("site_no")
+  companyNo  Int?      @map("company_no")
+
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  // Denormalized fields
+  eqTypeCode  String? @map("eq_type_code") @db.VarChar(50)
+  eqTypeName  String? @map("eq_type_name") @db.VarChar(100)
+  siteCode    String? @map("site_code") @db.VarChar(10)
+  siteName    String? @map("site_name") @db.VarChar(50)
+  companyCode String? @map("company_code") @db.VarChar(10)
+  companyName String? @map("company_name") @db.VarChar(255)
+
+  @@map("read_insp_head")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Equipment Inspection (Link Equipment to Inspection Template)
+// ──────────────────────────────────────────────────────────────
+
+model EqInspection {
+  eqInspNo    Int       @id @default(autoincrement()) @map("eq_insp_no")
+  eqNo        Int?      @map("eq_no")
+  inspNo      Int?      @map("insp_no")
+  isActive    Boolean?  @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("eq_inspection")
+}
+
+model ReadEqInspection {
+  eqInspNo Int      @id @map("eq_insp_no")
+  eqNo     Int?     @map("eq_no")
+  inspNo   Int?     @map("insp_no")
+  isActive Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  // Denormalized fields - Equipment
+  eqCode     String? @map("eq_code") @db.VarChar(50)
+  eqName     String? @map("eq_name") @db.VarChar(100)
+  eqTypeNo   Int?    @map("eq_type_no")
+  eqTypeCode String? @map("eq_type_code") @db.VarChar(50)
+  eqTypeName String? @map("eq_type_name") @db.VarChar(100)
+
+  // Denormalized fields - InspHead
+  inspCode String? @map("insp_code") @db.VarChar(15)
+  inspName String? @map("insp_name") @db.VarChar(60)
+  inspDesc String? @map("insp_desc") @db.VarChar(255)
+
+  // Denormalized fields - Site & Company
+  siteNo      Int?    @map("site_no")
+  siteCode    String? @map("site_code") @db.VarChar(10)
+  siteName    String? @map("site_name") @db.VarChar(50)
+  companyNo   Int?    @map("company_no")
+  companyCode String? @map("company_code") @db.VarChar(10)
+  companyName String? @map("company_name") @db.VarChar(255)
+
+  @@map("read_eq_inspection")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Equipment Inspection Head (Schedule)
+// ──────────────────────────────────────────────────────────────
+
+model EqInspHead {
+  eqInspHNo   Int       @id @default(autoincrement()) @map("eq_insp_h_no")
+  month       Int?      @map("month")
+  year        Int?      @map("year")
+  aStart      Int?      @map("a_start")
+  aFinish     Int?      @map("a_finish")
+  bStart      Int?      @map("b_start")
+  bFinish     Int?      @map("b_finish")
+  cStart      Int?      @map("c_start")
+  cFinish     Int?      @map("c_finish")
+  isActive    Boolean?  @map("is_active")
+  siteNo      Int?      @map("site_no")
+  companyNo   Int?      @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("eq_insp_head")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Equipment Inspection Detail
+// ──────────────────────────────────────────────────────────────
+
+model EqInspDetail {
+  eqInspDNo  Int       @id @default(autoincrement()) @map("eq_insp_d_no")
+  eqInspHNo  Int?      @map("eq_insp_h_no")
+  inspNo     Int?      @map("insp_no")
+  inspItemNo Int?      @map("insp_item_no")
+  inspUnitNo Int?      @map("insp_unit_no")
+  eqNo       Int?      @map("eq_no")
+  max        Int?      @map("max")
+  accumulate Int?      @map("accumulate")
+  status     Int?      @map("status")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("eq_insp_detail")
+}
+
+model ReadEqInspDetail {
+  eqInspDNo  Int  @id @map("eq_insp_d_no")
+  eqInspHNo  Int? @map("eq_insp_h_no")
+  inspNo     Int? @map("insp_no")
+  inspItemNo Int? @map("insp_item_no")
+  inspUnitNo Int? @map("insp_unit_no")
+  eqNo       Int? @map("eq_no")
+  max        Int? @map("max")
+  accumulate Int? @map("accumulate")
+  status     Int? @map("status")
+
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  // Denormalized fields - Equipment
+  eqCode String? @map("eq_code") @db.VarChar(50)
+  eqName String? @map("eq_name") @db.VarChar(100)
+
+  // Denormalized fields - InspHead
+  inspCode String? @map("insp_code") @db.VarChar(15)
+  inspName String? @map("insp_name") @db.VarChar(60)
+
+  // Denormalized fields - InspUnit
+  inspUnitCode String? @map("insp_unit_code") @db.VarChar(10)
+  inspUnitName String? @map("insp_unit_name") @db.VarChar(50)
+
+  // Tenancy
+  companyNo Int? @map("company_no")
+  siteNo    Int? @map("site_no")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("read_eq_insp_detail")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Inspection Unit
+// ──────────────────────────────────────────────────────────────
+
+model InspUnit {
+  inspUnitNo   Int       @id @default(autoincrement()) @map("insp_unit_no")
+  inspUnitCode String?   @map("insp_unit_code") @db.VarChar(10)
+  inspUnitName String?   @map("insp_unit_name") @db.VarChar(50)
+  position     String?   @map("position") @db.VarChar(200)
+  type         String?   @map("type") @db.VarChar(50)
+  unit         String?   @map("unit") @db.VarChar(10)
+  range        Int?      @map("range")
+  max          Int?      @map("max")
+  min          Int?      @map("min")
+  quota        Int?      @map("quota")
+  isActive     Boolean?  @map("is_active")
+  siteNo       Int?      @map("site_no")
+  companyNo    Int?      @map("company_no")
+  description  String?   @map("description")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("insp_unit")
+}
+
+model ReadInspUnit {
+  inspUnitNo   Int      @id @map("insp_unit_no")
+  inspUnitCode String?  @map("insp_unit_code") @db.VarChar(10)
+  inspUnitName String?  @map("insp_unit_name") @db.VarChar(50)
+  position     String?  @map("position") @db.VarChar(200)
+  type         String?  @map("type") @db.VarChar(50)
+  unit         String?  @map("unit") @db.VarChar(10)
+  range        Int?     @map("range")
+  max          Int?     @map("max")
+  min          Int?     @map("min")
+  quota        Int?     @map("quota")
+  isActive     Boolean? @map("is_active")
+  siteNo       Int?     @map("site_no")
+  companyNo    Int?     @map("company_no")
+  description  String?  @map("description")
+
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  // Denormalized fields
+  siteCode    String? @map("site_code") @db.VarChar(10)
+  siteName    String? @map("site_name") @db.VarChar(50)
+  companyCode String? @map("company_code") @db.VarChar(10)
+  companyName String? @map("company_name") @db.VarChar(255)
+
+  @@map("read_insp_unit")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Individual Inspection Head (Actual Inspection Document)
+// ──────────────────────────────────────────────────────────────
+
+model IndHead {
+  indNo     Int       @id @default(autoincrement()) @map("ind_no")
+  indCode   String    @map("ind_code") @db.VarChar(255)
+  indName   String?   @map("ind_name") @db.VarChar(255)
+  inspRefNo Int?      @map("insp_ref_no")
+  indDesc   String?   @map("ind_desc") @db.VarChar(255)
+  indDate   DateTime  @map("ind_date")
+  eqNo      Int?      @map("eq_no")
+  puNo      Int?      @map("pu_no")
+  woNo      Int?      @map("wo_no")
+  siteNo    Int?      @map("site_no")
+  companyNo Int?      @map("company_no")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@map("ind_head")
+}
+
+model ReadIndHead {
+  indNo     Int       @id @map("ind_no")
+  indCode   String    @map("ind_code") @db.VarChar(255)
+  indName   String?   @map("ind_name") @db.VarChar(255)
+  inspRefNo Int?      @map("insp_ref_no")
+  indDesc   String?   @map("ind_desc") @db.VarChar(255)
+  indDate   DateTime  @map("ind_date")
+  eqNo      Int?      @map("eq_no")
+  puNo      Int?      @map("pu_no")
+  woNo      Int?      @map("wo_no")
+  siteNo    Int?      @map("site_no")
+  companyNo Int?      @map("company_no")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  // Denormalized fields - Equipment
+  eqCode     String? @map("eq_code") @db.VarChar(50)
+  eqName     String? @map("eq_name") @db.VarChar(100)
+  eqTypeNo   Int?    @map("eq_type_no")
+  eqTypeCode String? @map("eq_type_code") @db.VarChar(50)
+  eqTypeName String? @map("eq_type_name") @db.VarChar(100)
+
+  // Denormalized fields - Site & Company
+  siteCode    String? @map("site_code") @db.VarChar(10)
+  siteName    String? @map("site_name") @db.VarChar(50)
+  companyCode String? @map("company_code") @db.VarChar(10)
+  companyName String? @map("company_name") @db.VarChar(255)
+
+  @@map("read_ind_head")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Individual Inspection Detail
+// ──────────────────────────────────────────────────────────────
+
+model IndDetail {
+  indItemNo   Int       @id @default(autoincrement()) @map("ind_item_no")
+  indItemCode String?   @map("ind_item_code") @db.VarChar(255)
+  indItemName String?   @map("ind_item_name") @db.VarChar(255)
+  indNo       Int       @map("ind_no")
+  inspItemNo  Int?      @map("insp_item_no")
+  value       String?   @map("value") @db.VarChar(255)
+  prevValue   String?   @map("prev_value") @db.VarChar(255)
+  pricePerL   Int?      @map("price_per_l")
+  prevDate    DateTime? @map("prev_date")
+  currentDate DateTime? @map("current_date")
+  position    String?   @map("position") @db.VarChar(255)
+  type        String?   @map("type") @db.VarChar(255)
+  unit        String?   @map("unit") @db.VarChar(255)
+  range       Int?      @map("range")
+  max         Int?      @map("max")
+  min         Int?      @map("min")
+  quota       Int?      @map("quota")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@map("ind_detail")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Individual Inspection Attachment
+// ──────────────────────────────────────────────────────────────
+
+model IndAttach {
+  indAttachNo Int       @id @default(autoincrement()) @map("ind_attach_no")
+  indNo       Int       @map("ind_no")
+  fileType    String?   @map("file_type") @db.VarChar(255)
+  docName     String?   @map("doc_name") @db.VarChar(255)
+  extension   String?   @map("extension") @db.VarChar(255)
+  url         String    @map("url") @db.VarChar(1000)
+  size        Int?      @map("size")
+  siteNo      Int?      @map("site_no")
+  companyNo   Int?      @map("company_no")
+  attachType  String?   @map("attach_type") @db.VarChar(20)
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@map("ind_attach")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Document Code (Running Number)
+// ──────────────────────────────────────────────────────────────
+
+model DocCode {
+  docNo         Int       @id @default(autoincrement()) @map("doc_no")
+  docName       String    @map("doc_name")
+  moduleName    String?   @map("module_name")
+  docType       String?   @map("doc_type")
+  useMonth      Boolean?  @map("use_month")
+  useYear       Boolean?  @map("use_year")
+  useDay        Boolean?  @map("use_day")
+  useDept       Boolean?  @map("use_dept")
+  useSite       Boolean?  @map("use_site")
+  useRunning    Boolean?  @map("use_running")
+  prefix        String    @map("prefix")
+  format        String    @map("format")
+  year          Int?      @map("year")
+  month         Int?      @map("month")
+  lastRun       Int?      @map("last_run")
+  ordinalNumber Int?      @map("ordinal_number")
+  separetChar   String?   @map("separet_char")
+  resetCycle    Int?      @map("reset_cycle")
+  siteNo        Int       @map("site_no")
+  deptNo        Int?      @map("dept_no")
+  resetDate     DateTime? @map("reset_date")
+  isLock        Boolean   @default(false) @map("is_lock")
+  companyNo     Int       @map("company_no")
+
+  @@unique([docType, siteNo, companyNo])
+  @@map("doc_code")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Meter Unit
+// ──────────────────────────────────────────────────────────────
+
+model MeterUnit {
+  meterUnitNo   Int       @id @default(autoincrement()) @map("me_unit_no")
+  meterUnitCode String?   @map("me_unit_code")
+  meterUnitName String?   @map("me_unit_name")
+  isActive      Boolean?  @default(true) @map("is_active")
+  siteNo        Int?      @map("site_no")
+  companyNo     Int?      @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("meter_unit")
+}
+
+model ReadMeterUnit {
+  meterUnitNo   Int      @id @map("me_unit_no")
+  meterUnitCode String?  @map("me_unit_code")
+  meterUnitName String?  @map("me_unit_name")
+  isActive      Boolean? @default(true) @map("is_active")
+  siteNo        Int?     @map("site_no")
+  companyNo     Int?     @map("company_no")
+
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  // Denormalized fields
+  siteCode    String? @map("site_code") @db.VarChar(10)
+  siteName    String? @map("site_name") @db.VarChar(50)
+  companyCode String? @map("company_code") @db.VarChar(10)
+  companyName String? @map("company_name") @db.VarChar(255)
+
+  @@map("read_meter_unit")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Meter Group
+// ──────────────────────────────────────────────────────────────
+
+model MeterGroup {
+  meterGroupNo   Int       @id @default(autoincrement()) @map("metergroupno")
+  meterGroupCode String?   @map("metergroupcode") @db.VarChar(10)
+  meterGroupName String?   @map("metergroupnname") @db.VarChar(50)
+  readMethod     Int?      @map("read_method")
+  isActive       Boolean?  @default(true) @map("is_active")
+  siteNo         Int?      @default(0) @map("siteno")
+  companyNo      Int?      @map("company_no")
+
+  createdBy   Int?      @map("createuser")
+  createdDate DateTime? @default(now()) @map("createdate")
+  updatedBy   Int?      @map("updateuser")
+  updatedDate DateTime? @updatedAt @map("updatedate")
+  deletedBy   Int?      @map("deleteuser")
+  deletedDate DateTime? @map("deletedate")
+
+  @@map("metergroup")
+}
+
+model ReadMeterGroup {
+  meterGroupNo   Int      @id @map("metergroupno")
+  meterGroupCode String?  @map("metergroupcode") @db.VarChar(10)
+  meterGroupName String?  @map("metergroupnname") @db.VarChar(50)
+  readMethod     Int?     @map("read_method")
+  isActive       Boolean? @default(true) @map("is_active")
+  siteNo         Int?     @map("siteno")
+  companyNo      Int?     @map("company_no")
+
+  createdBy   Int?      @map("createuser")
+  createdDate DateTime? @map("createdate")
+  updatedBy   Int?      @map("updateuser")
+  updatedDate DateTime? @map("updatedate")
+  deletedBy   Int?      @map("deleteuser")
+  deletedDate DateTime? @map("deletedate")
+
+  // Denormalized fields
+  siteCode    String? @map("site_code") @db.VarChar(10)
+  siteName    String? @map("site_name") @db.VarChar(50)
+  companyCode String? @map("company_code") @db.VarChar(10)
+  companyName String? @map("company_name") @db.VarChar(255)
+
+  @@map("read_metergroup")
+}
+
+
+

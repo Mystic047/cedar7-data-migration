@@ -1,0 +1,362 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"}
+
+// ──────────────────────────────────────────────────────────────
+// Equipment Master Tables
+// ──────────────────────────────────────────────────────────────
+
+model EqType {
+  eqTypeNo     Int      @id @default(autoincrement()) @map("eq_type_no")
+  eqTypeCode   String?  @map("eq_type_code")
+  eqTypeName   String?  @map("eq_type_name")
+  eqTypeParent Int?     @map("eq_type_parent")
+  vendorNo     Int?     @map("vendor_no")
+  manufPart    String?  @map("manuf_part")
+  eqTypeDoc    String?  @map("eq_type_doc")
+  isActive     Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  description String? @map("description")
+  brand       String? @map("brand")
+  model       String? @map("model")
+  img         String? @map("img")
+
+  parent   EqType?  @relation("EqTypeParent", fields: [eqTypeParent], references: [eqTypeNo])
+  children EqType[] @relation("EqTypeParent")
+
+  @@map("eq_type")
+}
+
+
+
+model EqGroup {
+  eqGroupNo     Int      @id @default(autoincrement()) @map("eq_group_no")
+  eqGroupCode   String?  @map("eq_group_code")
+  eqGroupName   String?  @map("eq_group_name")
+  eqGroupParent Int?     @map("eq_group_parent")
+  isActive      Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  parent   EqGroup?  @relation("EqGroupParent", fields: [eqGroupParent], references: [eqGroupNo])
+  children EqGroup[] @relation("EqGroupParent")
+
+  @@map("eq_group")
+}
+
+
+
+model EqStatus {
+  eqStatusNo   Int      @id @default(autoincrement()) @map("eq_status_no")
+  eqStatusCode String?  @map("eq_status_code")
+  eqStatusName String?  @map("eq_status_name")
+  isActive     Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("eq_status")
+}
+
+
+
+model EqCritical {
+  eqCriticalNo   Int      @id @default(autoincrement()) @map("eq_critical_no")
+  eqCriticalCode String?  @map("eq_critical_code")
+  eqCriticalName String?  @map("eq_critical_name")
+  isActive       Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("eq_critical")
+}
+
+
+
+// ──────────────────────────────────────────────────────────────
+// Plant Unit Master Tables
+// ──────────────────────────────────────────────────────────────
+
+model PuType {
+  puTypeNo   Int      @id @default(autoincrement()) @map("pu_type_no")
+  puTypeCode String?  @map("pu_type_code")
+  puTypeName String?  @map("pu_type_name")
+  isActive   Boolean? @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("pu_type")
+}
+
+
+
+model PuGroup {
+  puGroupNo   Int      @id @default(autoincrement()) @map("pu_group_no")
+  puGroupCode String?  @map("pu_group_code")
+  puGroupName String?  @map("pu_group_name")
+  isActive    Boolean? @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("pu_group")
+}
+
+
+
+model PuStatus {
+  puStatusNo   Int      @id @default(autoincrement()) @map("pu_status_no")
+  puStatusCode String?  @map("pu_status_code")
+  puStatusName String?  @map("pu_status_name")
+  isActive     Boolean? @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("pu_status")
+}
+
+
+
+model PuCritical {
+  puCriticalNo   Int      @id @default(autoincrement()) @map("pu_critical_no")
+  puCriticalCode String?  @map("pu_critical_code")
+  puCriticalName String?  @map("pu_critical_name")
+  isActive       Boolean? @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("pu_critical")
+}
+
+
+
+// ──────────────────────────────────────────────────────────────
+// Inventory Reference Data (extracted from cedar7-inventory)
+// ──────────────────────────────────────────────────────────────
+
+model IvType {
+  ivTypeNo     Int       @id @default(autoincrement()) @map("iv_type_no")
+  ivTypeCode   String?   @map("iv_type_code")
+  ivTypeName   String?   @map("iv_type_name")
+  ivTypeParent Int?      @map("iv_type_parent")
+  siteNo       Int?      @map("site_no")
+  companyNo    Int?      @map("company_no")
+  isActive     Boolean?  @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  parent   IvType?  @relation("IvTypeParent", fields: [ivTypeParent], references: [ivTypeNo])
+  children IvType[] @relation("IvTypeParent")
+
+  @@map("iv_type")
+}
+
+
+
+model IvUnit {
+  ivUnitNo   Int       @id @default(autoincrement()) @map("iv_unit_no")
+  ivUnitCode String?   @map("iv_unit_code")
+  ivUnitName String?   @map("iv_unit_name")
+  siteNo     Int?      @map("site_no")
+  companyNo  Int?      @map("company_no")
+  isActive   Boolean?  @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("iv_unit")
+}
+
+
+
+model IvGroup {
+  ivGroupNo     Int       @id @default(autoincrement()) @map("iv_group_no")
+  ivGroupCode   String?   @map("iv_group_code")
+  ivGroupName   String?   @map("iv_group_name")
+  ivGroupParent Int?      @map("iv_group_parent")
+  siteNo        Int?      @map("site_no")
+  companyNo     Int?      @map("company_no")
+  isActive      Boolean?  @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  parent   IvGroup?  @relation("IvGroupParent", fields: [ivGroupParent], references: [ivGroupNo])
+  children IvGroup[] @relation("IvGroupParent")
+
+  @@map("iv_group")
+}
+
+
+
+model StockType {
+  stockTypeNo   Int       @id @default(autoincrement()) @map("stock_type_no")
+  stockTypeCode String?   @map("stock_type_code")
+  stockTypeName String?   @map("stock_type_name")
+  isActive      Boolean?  @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  companyNo Int? @map("company_no")
+  siteNo    Int? @map("site_no")
+
+  @@map("stock_type")
+}
+
+model TrType {
+  trTypeNo    Int      @id @default(autoincrement()) @map("tr_type_no")
+  trDocTypeNo Int?     @map("tr_doc_type")
+  trTypeCode  String?  @map("tr_type_code")
+  trTypeName  String?  @map("tr_type_name")
+  factor      String?  @map("factor")
+  isActive    Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  companyNo Int? @map("company_no")
+  siteNo    Int? @map("site_no")
+
+  trDocType TrDocType? @relation(fields: [trDocTypeNo], references: [trDocTypeNo])
+
+  @@map("tr_type")
+}
+
+
+
+model TrStatus {
+  trStatusNo   Int       @id @default(autoincrement()) @map("tr_status_no")
+  trStatusCode String?   @map("tr_status_code")
+  trStatusName String?   @map("tr_status_name")
+  trTypeNo     Int?      @map("tr_type_no")
+  siteNo       Int?      @map("site_no")
+  companyNo    Int?      @map("company_no")
+  isActive     Boolean?  @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("tr_status")
+}
+
+
+model TrDocType {
+  trDocTypeNo   Int       @id @default(autoincrement()) @map("tr_doc_type_no")
+  trDocTypeCode String?   @map("tr_doc_type_code")
+  trDocTypeName String?   @map("tr_doc_type_name")
+  isActive      Boolean?  @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  companyNo Int? @map("company_no")
+  siteNo    Int? @map("site_no")
+
+  trTypes TrType[]
+
+  @@map("tr_doc_type")
+}
+
+

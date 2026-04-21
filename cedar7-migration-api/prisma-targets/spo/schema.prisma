@@ -1,0 +1,280 @@
+datasource db {
+  provider = "postgresql"}
+
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+model FastMoving {
+  fmNo                Int      @id @default(autoincrement()) @map("fm_no")
+  partNo              Int                                      @map("part_no")
+  onHand              Int?                                     @map("on_hand")
+
+  maxCurrent          Decimal? @db.Decimal(18, 4)              @map("max_current")
+  minCurrent          Decimal? @db.Decimal(18, 4)              @map("min_current")
+  safetyStockCurrent  Decimal? @db.Decimal(18, 4)              @map("safety_stock_current")
+  unitPrice           Decimal? @db.Decimal(18, 4)              @map("unit_price")
+  unitIssue           Decimal? @db.Decimal(18, 4)              @map("unit_issue")
+  avgUnitIssue        Decimal? @db.Decimal(18, 4)              @map("avg_unit_issue")
+  holdingCost         Decimal? @db.Decimal(18, 4)              @map("holding_cost")
+  purchaseCost        Decimal? @db.Decimal(18, 4)              @map("purchase_cost")
+  leadTime            Decimal? @db.Decimal(18, 4)              @map("lead_time")
+
+  leadtimeVariationNo Int?                                     @map("leadtime_variationNo")
+  annualUsage         Decimal? @db.Decimal(18, 4)              @map("annual_usage")
+  annualVariationNo   Int?                                     @map("annual_variationNo")
+
+  confidenceLevel     Decimal? @db.Decimal(18, 2)              @map("confidence_level")
+  shelfLife           Decimal? @db.Decimal(18, 2)              @map("shelf_life")
+  serviceFactor       Decimal? @db.Decimal(18, 2)              @map("service_factor")
+
+  economicOrder       Decimal? @db.Decimal(18, 4)              @map("economic_order")
+  safetyStock         Decimal? @db.Decimal(18, 4)              @map("safety_stock")
+  maxLevel            Decimal? @db.Decimal(18, 4)              @map("max_level")
+  minLevel            Decimal? @db.Decimal(18, 4)              @map("min_level")
+
+  part SparePartTree @relation("PartToFastMoving", fields: [partNo], references: [partNo])
+
+  @@map("fast_moving")
+}
+
+model SparePart {
+  partNo                Int       @id @default(autoincrement()) @map("part_no")
+  partGroup             Int?      @map("part_group")
+  partCode              String?   @db.VarChar(30) @map("part_code")
+  partDesc              String?   @db.VarChar(250) @map("part_desc")
+  partCm                Int?      @map("part_cm")
+  partPrice             Decimal?  @db.Decimal(18, 2) @map("part_price")
+  partCost              Int?      @map("part_cost")
+  partLeadTime          Int?      @map("part_lead_time")
+  partCbm               Int?      @map("part_cbm")
+  onHand                Int?      @map("onhand")
+  leadTime              Int?      @map("lead_time")
+  sixMal                Decimal?  @db.Decimal(18, 4) @map("six_mal")
+  partMax               Int?      @map("part_max")
+  partMin               Int?      @map("part_min")
+  isConsolidate         Int?      @default(0) @map("is_consolidate")
+  isRequestConsolidate  Int?     @default(0) @map("is_request_consolidate")
+  requestApproveDate    DateTime? @map("request_approve_date")
+  acceptApproveDate     DateTime? @map("accept_approve_date")
+  isRequestAnalysis     Int?      @map("is_requestAnalysis")
+  isNewSparePartVirtual Int?    @default(0) @map("is_newSparePartVirtual")
+  newSparePartVirtualBy Int?    @map("new_SparePartVirtualBy")
+  createDate            DateTime  @default(now()) @map("create_date")
+  updateDate            DateTime  @default(now()) @map("update_date")
+
+  @@map("spare_part")
+}
+
+model VirtualStore {
+  itemRunNo          Int       @id @default(autoincrement()) @map("item_run_no")
+  itemParentRunNo    Int?      @map("item_parent_run_no")
+  itemName           String?   @db.VarChar(50) @map("item_name")
+  partNo             Int?      @map("part_no")
+  itemType           Int?      @map("item_type")
+  adminNo            Int?      @map("admin_no")
+  spareOverviewNo    Int?      @map("spare_overview_no")
+  isRequestAnalysis  Int?      @default(0) @map("is_request_analysis")
+  partMax            Int?      @map("part_max")
+  partMin            Int?      @map("part_min")
+  partCreateRecord   DateTime  @default(now()) @map("part_create_record")
+  partModifyRecord   DateTime  @default(now()) @map("part_modify_record")
+  criticalityText    String?   @db.VarChar(5) @map("criticality_text")
+  approveRootNo      Int?      @map("approve_root_no")
+
+  @@map("virtual_store")
+}
+
+model LeadTimeVariation {
+  leadTimeRun   Int     @id @default(autoincrement()) @map("lead_time_run")
+  leadTimeNo    Int       @map("lead_time_no")
+  leadTimeDesc  String? @db.VarChar(155) @map("lead_time_desc")
+
+  @@map("leadtime_variation")
+}
+
+model AnnualUsageVariation {
+  annualUsageRun  Int     @id @default(autoincrement()) @map("annual_usage_run")
+  annualUsageNo   Int     @map("annual_usage_no")
+  annualUsageDesc String? @db.VarChar(155) @map("annual_usage_desc")
+
+  @@map("annualusage_variation")
+}
+
+model LowCriticality {
+  lowCriNo             Int      @id @default(autoincrement()) @map("low_cri_no")
+  partNo               Int                                      @map("part_no")
+  onHand               Int?                                     @map("on_hand")
+
+  maxCurrent           Decimal? @db.Decimal(18, 4)              @map("max_current")
+  minCurrent           Decimal? @db.Decimal(18, 4)              @map("min_current")
+  safetyStockCurrent   Decimal? @db.Decimal(18, 4)              @map("safety_stock_current")
+  unitPrice            Decimal? @db.Decimal(18, 4)              @map("unit_price")
+  leadTime             Decimal? @db.Decimal(18, 4)              @map("lead_time")
+  unitIssue            Decimal? @db.Decimal(18, 4)              @map("unit_issue")
+  avgUnitIssue         Decimal? @db.Decimal(18, 4)              @map("avg_unit_issue")
+  holdingCost          Decimal? @db.Decimal(18, 4)              @map("holding_cost")
+  orderingCost         Decimal? @db.Decimal(18, 4)              @map("ordering_cost")
+  confidenceLevel      Decimal? @db.Decimal(18, 2)              @map("confidence_level")
+  stockoutCost         Decimal? @db.Decimal(18, 4)              @map("stockout_cost")
+  annualUsage          Decimal? @db.Decimal(18, 4)              @map("annual_usage")
+  purchasPeriod        Decimal? @db.Decimal(18, 4)              @map("purchas_period")
+  evaluationPeriod     Decimal? @db.Decimal(18, 4)              @map("evaluation_period")
+  serviceFactor        Decimal? @db.Decimal(18, 2)              @map("service_factor")
+  maxLevel             Decimal? @db.Decimal(18, 4)              @map("max_level")
+  minLevel             Decimal? @db.Decimal(18, 4)               @map("min_level")
+  emergencyStock       Decimal? @db.Decimal(18, 4)              @map("emergency_stock")
+  riskRatio            Decimal? @db.Decimal(18, 2)              @map("risk_ratio")
+  riskStockout         Decimal? @db.Decimal(18, 2)              @map("risk_stockout")
+  riskStockoutLeadtime Decimal? @db.Decimal(18, 4)              @map("risk_stockout_leadtime")
+  incrementalRisk      Decimal? @db.Decimal(18, 4)              @map("incremental_risk")
+  shortageCost         Decimal? @db.Decimal(18, 4)              @map("shortage_cost")
+  worthStock         WorthStock[]
+  part SparePartTree @relation("PartToLowCriticality", fields: [partNo], references: [partNo])
+
+  @@map("low_criticality")
+}
+
+
+model SparePartTree {
+  partNo       Int       @id @default(autoincrement())  @map("part_no")
+  partCode     String?   @db.VarChar(30)                @map("part_code")
+  partDesc     String?   @db.VarChar(250)               @map("part_desc")
+  partParentNo Int?                                     @map("part_parent_no")
+  parent       SparePartTree? @relation("SparePartHierarchy", fields: [partParentNo], references: [partNo])
+  children     SparePartTree[] @relation("SparePartHierarchy")
+
+  partCm       Int?                                     @map("part_cm")
+  partCr       Int?                                     @map("part_cr")
+  partA        Int?                                     @map("part_a")
+  partB        Int?                                     @map("part_b")
+  partC        Int?                                     @map("part_c")
+  partMax      Int?                                     @map("part_max")
+  partMin      Int?                                     @map("part_min")
+  partRop      Int?                                     @map("part_rop")
+
+  createDate   DateTime  @default(now()) @db.Timestamptz(6) @map("create_date")
+  updateDate   DateTime  @updatedAt      @db.Timestamptz(6) @map("update_date")
+  fastMovingRecords     FastMoving[]     @relation("PartToFastMoving")
+  lowCriticalityRecords LowCriticality[] @relation("PartToLowCriticality")
+  demandSupplyRecords   DemandSupply[] @relation("PartToDemandSupply")
+  @@map("spare_part_tree")
+}
+
+model WorthStock {
+    woStockRun             Int                          @id @default(autoincrement()) @map("wo_stock_run")
+    lowCriNo               Int                          @map("low_cri_no")
+    assessmentPeriod       Int?                         @map("assessment_period")
+    demandPerYear          Decimal? @db.Decimal(18, 4)  @map("demand_per_year")
+    sparePartCost          Decimal? @db.Decimal(18, 4)  @map("spare_part_cost")
+    stockHoldingCostRate   Decimal? @db.Decimal(18, 4)  @map("stock_holding_cost")
+    stockOutCost           Decimal? @db.Decimal(18, 4)  @map("stock_out_cost")
+    costRiskRatioMax       Decimal? @db.Decimal(18, 4)  @map("cost_risk_ratio_max")
+    costRiskRatioMin       Decimal? @db.Decimal(18, 4)  @map("cost_risk_ratio_min")
+    yearOfCostRiskRatioMax Int?                         @map("year_cost_risk_ratio_max")
+    yearOfCostRiskRatioMin Int?                         @map("year_cost_risk_ratio_min")
+    lowCriticality LowCriticality                       @relation(fields: [lowCriNo], references: [lowCriNo])
+    @@map("worth_stock")
+}
+
+model DemandSupply {
+  dsupNo                Int       @id @default(autoincrement()) @map("dsup_no")
+  partNo               Int                                     @map("part_no")
+  unitPrice             Decimal?  @db.Decimal(18, 4)            @map("unit_price")
+  leadTime              Decimal?  @db.Decimal(18, 4)            @map("lead_time")
+  leadTimePercent       Decimal?  @db.Decimal(18, 4)            @map("lead_time_percent")
+  evaluationPeriod      Decimal?  @db.Decimal(18, 4)            @map("evaluation_period")
+  emergencyLeadTime     Decimal?  @db.Decimal(18, 4)            @map("emergency_lead_time")
+  testCount             Decimal?  @db.Decimal(18, 4)            @map("test_count")
+  holdingCost           Decimal?  @db.Decimal(18, 4)            @map("holding_cost")
+  orderingCost          Decimal?  @db.Decimal(18, 4)            @map("ordering_cost")
+  urgentOrderingCost    Decimal?  @db.Decimal(18, 4)            @map("urgent_ordering_cost")
+  currentMaxStock       Decimal?  @db.Decimal(18, 4)            @map("current_max_stock")
+  currentMinStock       Decimal?  @db.Decimal(18, 4)            @map("current_min_stock")
+  replenishmentInterval Decimal?  @db.Decimal(18, 4)            @map("replenishment_interval")
+  useCalculated         Boolean?                                @map("use_calculated")
+  calculatedMin         Decimal?  @db.Decimal(18, 4)            @map("calculated_min")
+  calculatedMax         Decimal?  @db.Decimal(18, 4)            @map("calculated_max")
+  useManual             Boolean?                                @map("use_manual")
+  manualMin             Decimal?  @db.Decimal(18, 4)            @map("manual_min")
+  manualMax             Decimal?  @db.Decimal(18, 4)            @map("manual_max")
+  remark                String?   @db.VarChar(250)              @map("remark")
+
+  usedRecords           DsupUsed[]
+  calcRecords           DsupCalculate[]
+  part SparePartTree @relation("PartToDemandSupply", fields: [partNo], references: [partNo])
+  @@map("demand_supply")
+}
+
+model DsupUsed {
+  useNo     Int       @id @default(autoincrement())  @map("use_no")
+  dsupNo    Int                                      @map("dsup_no")
+  equipment String?   @db.VarChar(100)              @map("equipment")
+  date      DateTime? @db.Timestamptz(6)             @map("date")
+  unitIssue Decimal?  @db.Decimal(18, 2)             @map("unit_issue")
+  wo        String?   @db.VarChar(100)              @map("wo")
+  woType    Int?                                     @map("wo_type")
+
+  demandSupply DemandSupply @relation(fields: [dsupNo], references: [dsupNo], onDelete: Cascade)
+
+  @@map("dsup_used")
+}
+
+model DsupCalculate {
+  calNo       Int      @id @default(autoincrement())   @map("cal_no")
+  dsupNo      Int                                      @map("dsup_no")
+  equipment   String?  @db.VarChar(100)                @map("equipment")
+  criticality Int?                                     @map("criticality")
+  failureData Int?                                     @map("failure_data")
+  pmType      Int?                                     @map("pm_type")
+  pmInterval  Decimal? @db.Decimal(18, 2)              @map("pm_interval")
+  offset      Decimal? @db.Decimal(18, 2)              @map("offset")
+  downtime    Decimal? @db.Decimal(18, 2)              @map("downtime")
+  waitTime    Decimal? @db.Decimal(18, 2)              @map("wait_time")
+  beta        Decimal? @db.Decimal(18, 2)              @map("beta")
+  eta         Decimal? @db.Decimal(18, 2)              @map("eta")
+
+  demandSupply DemandSupply        @relation(fields: [dsupNo], references: [dsupNo], onDelete: Cascade)
+  inquireInfo  InquireInformation?
+
+  @@map("dsup_caculate")
+}
+
+model InquireInformation {
+  inquireNo             Int       @id @default(autoincrement()) @map("Inquire_no")
+  calNo                 Int       @unique                       @map("cal_no")
+
+  useSurvey             Boolean?  @map("use_survey")
+  useHistory            Boolean?  @map("use_history")
+  useHistoryData        Boolean?  @map("use_history_data")
+  deteriorateNormal     Boolean?  @map("deteriorate_normal")
+  deteriorateDust       Boolean?  @map("deteriorate_dust")
+  deteriorateVisible    Boolean?  @map("deteriorate_visible")
+  predictSelf           Boolean?  @map("predict_self")
+  predictLowVibration   Boolean?  @map("predict_low_vibration")
+  predictHighVibration  Boolean?  @map("predict_high_vibration")
+
+  freq1PerYear          Boolean?  @map("freq_1_per_year")
+  freq2PerYear          Boolean?  @map("freq_2_per_year")
+  freq3PerYear          Boolean?  @map("freq_3_per_year")
+  freq4PerYear          Boolean?  @map("freq_4_per_year")
+
+  interval2Year         Boolean?  @map("interval_2_year")
+  interval3Year         Boolean?  @map("interval_3_year")
+  interval4Year         Boolean?  @map("interval_4_year")
+  customInterval        Boolean?  @map("custom_interval")
+
+  customTimes           Int?      @map("custom_times")
+  customYears           Int?      @map("custom_years")
+
+  pmType                Int?      @map("pm_type")
+  pmInterval            Int?      @map("pm_interval")
+  offset                Int?      @map("offset")
+
+  calculate DsupCalculate @relation(fields: [calNo], references: [calNo], onDelete: Cascade)
+
+  @@map("Inquire_Information")
+}
+

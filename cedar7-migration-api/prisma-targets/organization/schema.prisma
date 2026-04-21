@@ -1,0 +1,532 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"}
+
+model Dept {
+  deptNo        Int         @id @default(autoincrement()) @map("dept_no")
+  deptCode      String?     @map("dept_code") @db.VarChar(10)
+  deptName      String?     @map("dept_name") @db.VarChar(50)
+  deptParent    Int?        @map("dept_parent")
+  costCenterNo  Int?        @default(0) @map("cost_center_no")
+  flagSection   Boolean?    @default(false) @map("flag_section")
+  maintDept     Boolean?    @default(false) @map("maint_dept")
+  companyNo     Int?        @map("company_no")
+  siteNo        Int?        @map("site_no")
+  isActive      Boolean     @default(true) @map("is_active")
+  description   String?     @map("description")
+  createdBy     Int?        @default(0) @map("created_by")
+  createdDate   DateTime?   @map("created_date")
+  updatedBy     Int?        @default(0) @map("updated_by")
+  updatedDate   DateTime?   @map("updated_date")
+  deletedBy     Int?        @map("deleted_by")
+  deletedDate   DateTime?   @map("deleted_date")
+  approvePerson Int?        @map("approve_person")
+  deptStores    DeptStore[]
+
+  parent     Dept?       @relation("DeptParent", fields: [deptParent], references: [deptNo], onDelete: NoAction, onUpdate: NoAction)
+  children   Dept[]      @relation("DeptParent")
+  company    Company?    @relation("DeptCompany", fields: [companyNo], references: [companyNo])
+  site       Site?       @relation("DeptSite", fields: [siteNo], references: [siteNo])
+  costCenter CostCenter? @relation("DeptCostCenter", fields: [costCenterNo], references: [costCenterNo])
+  persons    Person[]    @relation("PersonDept")
+
+  @@map("dept")
+}
+
+model DeptApprove {
+  deptApproveNo Int      @id @default(autoincrement()) @map("dept_approve_no")
+  deptNo        Int?     @map("dept_no")
+  deptInsteadNo Int?     @map("dept_instead_no")
+  isActive      Boolean? @map("flag_del")
+  companyNo     Int?     @map("company_no")
+  siteNo        Int?     @map("site_no")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("dept_approve")
+}
+
+model Person {
+  personNo   Int     @id @default(autoincrement()) @map("person_no")
+  personCode String? @map("person_code") @db.VarChar(20)
+  personName String? @map("person_name") @db.VarChar(200)
+  email      String? @unique @map("email") @db.VarChar(200)
+
+  expireDate DateTime? @map("expire_date")
+
+  vendorNo    Int?     @map("vendor_no")
+  companyNo   Int?     @map("company_no")
+  deptNo      Int?     @map("dept_no")
+  siteNo      Int?     @map("site_no")
+  roleNo      Int?     @map("role_no")
+  craftNo     Int?     @map("craft_no")
+  rate        Decimal? @default(0) @map("rate") @db.Decimal(18, 4)
+  levelReport Int?     @map("level_report")
+  isActive    Boolean  @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  personInfo          PersonInfo?          @relation("PersonInfo")
+  company             Company?             @relation("PersonCompany", fields: [companyNo], references: [companyNo])
+  dept                Dept?                @relation("PersonDept", fields: [deptNo], references: [deptNo])
+  site                Site?                @relation("PersonSite", fields: [siteNo], references: [siteNo])
+  role                Role?                @relation("PersonRole", fields: [roleNo], references: [roleNo])
+  craft               Craft?               @relation("PersonCraft", fields: [craftNo], references: [craftNo])
+  plannerGroupPersons PlannerGroupPerson[] @relation("PlannerGroupPersonPerson")
+
+  @@map("person")
+}
+
+model PersonInfo {
+  personInfoNo Int       @id @default(autoincrement()) @map("person_info_no")
+  personNo     Int?      @unique @map("person_no")
+  firstName    String?   @map("first_name") @db.VarChar(50)
+  lastName     String?   @map("last_name") @db.VarChar(50)
+  title        String?   @map("title") @db.VarChar(200)
+  phone        String?   @map("phone") @db.VarChar(50)
+  img          String?   @map("img") @db.VarChar(4000)
+  address      String?   @map("address") @db.VarChar(200)
+  flagPass     Boolean?  @map("flag_pass")
+  createdBy    Int?      @map("created_by")
+  createdDate  DateTime? @map("created_date")
+  updatedBy    Int?      @map("updated_by")
+  updatedDate  DateTime? @map("updated_date")
+  deletedBy    Int?      @map("deleted_by")
+  deletedDate  DateTime? @map("deleted_date")
+
+  person Person? @relation("PersonInfo", fields: [personNo], references: [personNo])
+
+  @@map("person_info")
+}
+
+model Role {
+  roleNo          Int     @id @default(autoincrement()) @map("role_no")
+  roleName        String? @map("role_name") @db.VarChar(50)
+  roleDescription String? @map("role_description") @db.VarChar(255)
+  roleType        String? @map("role_type") @db.VarChar(50)
+  companyNo       Int?    @map("company_no")
+  siteNo          Int?    @map("site_no")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+  persons     Person[]  @relation("PersonRole")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("role")
+}
+
+model Site {
+  siteNo      Int          @id @default(autoincrement()) @map("site_no")
+  siteCode    String?      @map("site_code") @db.VarChar(10)
+  siteName    String?      @map("site_name") @db.VarChar(50)
+  companyNo   Int?         @map("company_no")
+  siteParent  Int?         @map("site_parent")
+  isActive    Boolean      @default(true) @map("is_active")
+  description String?      @map("description")
+  createdBy   Int?         @map("created_by")
+  createdDate DateTime?    @map("created_date")
+  updatedBy   Int?         @map("updated_by")
+  updatedDate DateTime?    @map("updated_date")
+  deletedBy   Int?         @map("deleted_by")
+  deletedDate DateTime?    @map("deleted_date")
+  costCenters CostCenter[] @relation("CostCenterSite")
+  company     Company?     @relation(fields: [companyNo], references: [companyNo])
+  depts       Dept[]       @relation("DeptSite")
+  accounts    Account[]    @relation("AccountSite")
+  persons     Person[]     @relation("PersonSite")
+
+  @@map("site")
+}
+
+model Company {
+  companyNo        Int               @id @default(autoincrement()) @map("company_no")
+  companyCode      String?           @map("company_code") @db.VarChar(10)
+  companyName      String?           @map("company_name") @db.VarChar(50)
+  isActive         Boolean           @default(true) @map("is_active")
+  description      String?           @map("description")
+  createdBy        Int?              @map("created_by")
+  createdDate      DateTime?         @map("created_date")
+  updatedBy        Int?              @map("updated_by")
+  updatedDate      DateTime?         @map("updated_date")
+  deletedBy        Int?              @map("deleted_by")
+  deletedDate      DateTime?         @map("deleted_date")
+  costCenters      CostCenter[]      @relation("CostCenterCompany")
+  sites            Site[]
+  depts            Dept[]            @relation("DeptCompany")
+  persons          Person[]          @relation("PersonCompany")
+  accounts         Account[]         @relation("AccountCompany")
+  companyRegionals CompanyRegional[]
+  taxId            String?           @map("tax_id")
+  branchCode       String?           @map("branch_code")
+  address          String?           @map("address")
+  img              String?           @map("img")
+
+  @@map("company")
+}
+
+model DeptSite {
+  deptSiteNo Int  @id @default(autoincrement()) @map("dept_site_no")
+  deptNo     Int? @map("dept_no")
+  siteNo     Int? @map("site_no")
+  companyNo  Int? @map("company_no")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@index([companyNo])
+  @@map("dept_site")
+}
+
+model DeptStore {
+  deptStoreNo Int       @id @default(autoincrement()) @map("dept_store_no")
+  deptNo      Int       @map("dept_no")
+  storeNo     Int       @map("store_no")
+  isDefault   Boolean   @default(false) @map("is_default")
+  isActive    Boolean   @default(true) @map("is_active")
+  companyNo   Int?      @map("company_no")
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  dept Dept @relation(fields: [deptNo], references: [deptNo])
+
+  @@unique([deptNo, storeNo])
+  @@index([companyNo])
+  @@map("dept_store")
+}
+
+model Store {
+  storeNo       Int       @id @default(autoincrement()) @map("store_no")
+  storeCode     String?   @map("store_code")
+  storeName     String?   @map("store_name")
+  siteNo        Int?      @map("site_no")
+  companyNo     Int?      @map("company_no")
+  approvePerson Int?      @map("approve_person")
+  isActive      Boolean?  @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("store")
+}
+
+model Account {
+  accNo     Int     @id @default(autoincrement()) @map("acc_no")
+  accCode   String? @map("acc_code") @db.VarChar(20)
+  accName   String? @map("acc_name") @db.VarChar(50)
+  accParent Int?    @default(0) @map("acc_parent")
+  siteNo    Int?    @default(1) @map("site_no")
+  companyNo Int?    @map("company_no")
+  isActive  Boolean @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+  site        Site?     @relation("AccountSite", fields: [siteNo], references: [siteNo])
+  company     Company?  @relation("AccountCompany", fields: [companyNo], references: [companyNo])
+  parent      Account?  @relation("AccountParent", fields: [accParent], references: [accNo])
+  children    Account[] @relation("AccountParent")
+
+  @@map("account")
+}
+
+model Craft {
+  craftNo     Int     @id @default(autoincrement()) @map("craft_no")
+  craftCode   String? @map("craft_code") @db.VarChar(12)
+  craftName   String? @map("craft_name") @db.VarChar(50)
+  rescSubtype String? @map("resc_subtype") @db.VarChar(1)
+  deptNo      Int?    @map("dept_no")
+  rate        Float?  @map("rate")
+  qtyAvail    Int?    @map("qty_avail")
+  isActive    Boolean @default(true) @map("is_active")
+  siteNo      Int     @map("site_no")
+  companyNo   Int?    @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+  persons     Person[]  @relation("PersonCraft")
+
+  @@map("craft")
+}
+
+model CostCenter {
+  costCenterNo     Int     @id @default(autoincrement()) @map("cost_center_no")
+  costCenterCode   String? @map("cost_center_code")
+  costCenterName   String? @map("cost_center_name")
+  costCenterParent Int?    @default(0) @map("cost_center_parent")
+  siteNo           Int?    @map("site_no")
+  companyNo        Int?    @map("company_no")
+  isActive         Boolean @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @default(0) @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+  company     Company?  @relation("CostCenterCompany", fields: [companyNo], references: [companyNo])
+  site        Site?     @relation("CostCenterSite", fields: [siteNo], references: [siteNo])
+  depts       Dept[]    @relation("DeptCostCenter")
+
+  @@map("cost_center")
+}
+
+model PlannerGroup {
+  plannerGroupNo   Int     @id @default(autoincrement()) @map("planner_group_no")
+  plannerGroupCode String? @map("planner_group_code") @db.VarChar(20)
+  plannerGroupName String? @map("planner_group_name") @db.VarChar(200)
+  isActive         Boolean @default(true) @map("is_active")
+  siteNo           Int?    @map("site_no")
+  companyNo        Int?    @map("company_no")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  plannerGroupPersons PlannerGroupPerson[] @relation("PlannerGroupPersons")
+
+  @@map("planner_group")
+}
+
+model PlannerGroupPerson {
+  plannerGroupPersonNo Int     @id @default(autoincrement()) @map("planner_group_person_no")
+  plannerGroupNo       Int?    @map("planner_group_no")
+  personNo             Int?    @map("person_no")
+  isActive             Boolean @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  plannerGroup PlannerGroup? @relation("PlannerGroupPersons", fields: [plannerGroupNo], references: [plannerGroupNo])
+  person       Person?       @relation("PlannerGroupPersonPerson", fields: [personNo], references: [personNo])
+
+  @@map("planner_group_person")
+}
+
+model SiteCompany {
+  siteCompanyNo Int  @id @default(autoincrement()) @map("site_company_no")
+  siteNo        Int? @map("site_no")
+  companyNo     Int? @map("company_no")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@map("site_comapany")
+}
+
+model CompanyRegional {
+  companyRegionalNo Int     @id @default(autoincrement()) @map("company_regional_no")
+  companyNo         Int?    @map("company_no")
+  timeZone          String? @map("time_zone")
+  dateFormat        String? @map("date_format")
+  currency          String? @map("currency")
+  systemLanguage    String? @map("system_language")
+
+  company Company? @relation(fields: [companyNo], references: [companyNo])
+
+  @@map("company_regional")
+}
+
+model CasbinRule {
+  id    Int     @id @default(autoincrement())
+  ptype String?
+  v0    String?
+  v1    String?
+  v2    String?
+  v3    String?
+  v4    String?
+  v5    String?
+
+  @@map("casbin_rule")
+}
+
+model LabelLocal {
+  id        Int      @id @default(autoincrement()) @map("id")
+  companyNo Int      @unique @map("company_no")
+  th        Json     @map("th")
+  en        Json     @map("en")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("label_local")
+}
+
+model DocCode {
+  docNo         Int       @id @default(autoincrement()) @map("doc_no")
+  docName       String    @map("doc_name")
+  moduleName    String?   @map("module_name")
+  docType       String?   @map("doc_type")
+  useMonth      Boolean?  @map("use_month")
+  useYear       Boolean?  @map("use_year")
+  useDay        Boolean?  @map("use_day")
+  useDept       Boolean?  @map("use_dept")
+  useSite       Boolean?  @map("use_site")
+  useRunning    Boolean?  @map("use_running")
+  prefix        String    @map("prefix")
+  format        String    @map("format")
+  year          Int?      @map("year")
+  month         Int?      @map("month")
+  lastRun       Int?      @map("last_run")
+  ordinalNumber Int?      @map("ordinal_number")
+  separetChar   String?   @map("separet_char")
+  resetCycle    Int?      @map("reset_cycle")
+  siteNo        Int       @map("site_no")
+  deptNo        Int?      @map("dept_no")
+  resetDate     DateTime? @map("reset_date")
+  isLock        Boolean   @default(false) @map("is_lock")
+  companyNo     Int       @map("company_no")
+
+  @@unique([docType, siteNo, companyNo])
+  @@map("doc_code")
+}
+
+// ==================== Workflow Config ====================
+
+model Flow {
+  flowNo      Int      @id @default(autoincrement()) @map("flow_no")
+  flowName    String?  @map("flow_name") @db.VarChar(100)
+  flowCode    String?  @map("flow_code") @db.VarChar(50)
+  module      String?  @db.VarChar(50)
+  regulate    String?  @db.VarChar(50)
+  regulateVal String?  @map("regulate_val") @db.VarChar(50)
+  site        Int?
+  company     Int?
+  isActive    Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+
+  stages Stage[]
+
+  @@map("flow")
+}
+
+model Stage {
+  stageNo   Int     @id @default(autoincrement()) @map("stage_no")
+  stageName String? @map("stage_name") @db.VarChar(100)
+  desc      String? @db.VarChar(255)
+  stage     Int?    @map("stage")
+  flowNo    Int?    @map("flow_fk")
+
+  flow       Flow?            @relation(fields: [flowNo], references: [flowNo])
+  actions    ActionConfig[]
+  dispatches DispatchConfig[]
+
+  @@map("stage")
+}
+
+model ActionConfig {
+  actionConfigNo Int     @id @default(autoincrement()) @map("action_config_no")
+  stageNo        Int?    @map("stage_fk")
+  name           String? @db.VarChar(50)
+  label          String? @db.VarChar(100)
+  desc           String? @db.VarChar(255)
+  actionType     String? @map("action_type") @db.VarChar(50)
+  seq            Int?
+  val            String? @default("true")
+  valType        String? @default("boolean")
+  statusCode     String? @map("status_code") @db.VarChar(20)
+  nextStepNo     Int?    @map("next_step_no")
+
+  stage Stage? @relation(fields: [stageNo], references: [stageNo])
+  rules Rule[]
+
+  @@map("actions_config")
+}
+
+model DispatchConfig {
+  dispatchConfigNo Int     @id @default(autoincrement()) @map("dispatch_config_no")
+  stageNo          Int?    @map("stage_fk")
+  name             String? @db.VarChar(50)
+  actionType       String? @map("action_type") @db.VarChar(50)
+  nextStage        Int?    @map("next_stage")
+  statusCode       String? @map("status_code") @db.VarChar(20)
+
+  stage Stage? @relation(fields: [stageNo], references: [stageNo])
+
+  @@map("dispatch_config")
+}
+
+model Rule {
+  ruleNo         Int     @id @default(autoincrement()) @map("rule_no")
+  field          String? @map("field") @db.VarChar(50)
+  condition      String? @map("condition") @db.VarChar(50)
+  value          String? @map("value") @db.VarChar(50)
+  approver       Json?   @map("approver") @db.Json
+  actionConfigNo Int?    @map("action_config_fk")
+
+  actionConfig ActionConfig? @relation(fields: [actionConfigNo], references: [actionConfigNo])
+
+  @@map("rule")
+}
+model Outbox {
+  id            String    @id @default(uuid()) @db.Uuid
+  aggregateId   String    @map("aggregate_id") @db.VarChar(50)
+  aggregateType String    @map("aggregate_type") @db.VarChar(50)
+  eventType     String    @map("event_type") @db.VarChar(100)
+  routingKey    String    @map("routing_key") @db.VarChar(100)
+  payload       Json
+  occurredAt    DateTime  @map("occurred_at")
+  status        String    @default("PENDING") @map("status") @db.VarChar(20)
+  publishedAt   DateTime? @map("published_at")
+  retryCount    Int       @default(0) @map("retry_count")
+  nextAttemptAt DateTime? @map("next_attempt_at")
+  lastError     String?   @map("last_error") @db.Text
+
+  @@index([status, nextAttemptAt])
+  @@map("outbox")
+}
+

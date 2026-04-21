@@ -1,0 +1,1550 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"}
+
+model IvCatalog {
+  partNo      Int       @id @default(autoincrement()) @map("part_no")
+  partCode    String    @map("part_code")
+  partName    String    @map("part_name")
+  partDesc    String?   @map("part_desc")
+  serialCtrl  Boolean?  @map("serial_ctrl")
+  eqXref      Boolean?  @map("eq_xref")
+  vendorXref  Boolean?  @map("vendor_xref")
+  partReplace Int?      @map("part_replace")
+  leadtimeEoq Int?      @map("leadtime_eoq")
+  abcCode     String?   @map("abc_code")
+  xyzCode     String?   @map("xyz_code")
+  flagSerial  Boolean   @map("flag_serial")
+  flagDel     Boolean   @default(false) @map("flag_del")
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+  siteNo      Int       @map("site_no")
+  companyNo   Int?      @map("company_no")
+  stockTypeNo Int?      @map("stock_type_no")
+  ivTypeNo    Int?      @map("iv_type_no")
+  ivUnitNo    Int?      @map("iv_unit_no")
+  ivGroupNo   Int?      @map("iv_group_no")
+  img         String?   @map("img")
+  description String?   @map("description")
+  remark      String?   @map("remark")
+
+  @@map("ivCatalog")
+}
+
+model StockType {
+  stockTypeNo   Int       @id @default(autoincrement())
+  stockTypeCode String
+  stockTypeName String
+  flagDel       Boolean   @default(false)
+  createUser    Int?
+  createDate    DateTime?
+  updateUser    Int?
+  updateDate    DateTime?
+  deleteUser    Int?
+  deleteDate    DateTime?
+  companyNo     Int?      @map("company_no")
+  siteNo        Int?      @map("site_no")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("stockType")
+}
+
+model TextClass {
+  partNo      Int       @id @map("part_no")
+  text1       String?   @map("text1")
+  text2       String?   @map("text2")
+  text3       String?   @map("text3")
+  date1       DateTime? @map("date1")
+  date2       DateTime? @map("date2")
+  logic1      Boolean?  @map("logic1")
+  logic2      Boolean?  @map("logic2")
+  number1     Float?    @map("number1")
+  number2     Float?    @map("number2")
+  flagDel     Boolean   @default(false) @map("flag_del")
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@map("text_class")
+}
+
+model IvStore {
+  ivStoreNo   Int       @id @default(autoincrement()) @map("iv_store_no")
+  storeNo     Int       @map("store_no")
+  partNo      Int       @map("part_no")
+  binLocation String?   @map("bin_location")
+  flagDel     Boolean   @default(false) @map("flag_del")
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@map("iv_store")
+}
+
+model IvStoreQty {
+  ivStoreNo     Int       @id @map("iv_store_no")
+  qtyReserve    Float?    @map("qty_reserve")
+  qtyOnHand     Float?    @map("qty_on_hand")
+  qtyBorrow     Float?    @map("qty_borrow")
+  qtyPending    Float?    @map("qty_pending")
+  qtyPr         Float?    @map("qty_pr")
+  qtyPo         Float?    @map("qty_po")
+  qtyRcv        Float?    @map("qty_rcv")
+  qtyMr         Float?    @map("qty_mr")
+  qtyReq        Float?    @map("qty_req")
+  qtyMin        Float?    @map("qty_min")
+  qtyMax        Float?    @map("qty_max")
+  qtyEoq        Float?    @map("qty_eoq")
+  qtyReorder    Float?    @map("qty_reorder")
+  qtyTr         Float?    @map("qty_tr")
+  toBeIssueQty  Float?    @map("to_be_issue_qty")
+  lastIssueDate DateTime? @map("last_issue_date")
+  lastRcvDate   DateTime? @map("last_rcv_date")
+  flagDel       Boolean   @default(false) @map("flag_del")
+  createdBy     Int?      @map("created_by")
+  createdDate   DateTime? @default(now()) @map("created_date")
+  updatedBy     Int?      @map("updated_by")
+  updatedDate   DateTime? @updatedAt @map("updated_date")
+  deletedBy     Int?      @map("deleted_by")
+  deletedDate   DateTime? @map("deleted_date")
+
+  @@map("iv_store_qty")
+}
+
+model IvStoreCost {
+  ivStoreNo       Int       @id @map("iv_store_no")
+  unitCost        Float?    @map("unit_cost")
+  multiplier      Float?    @map("multiplier")
+  unitCostLastPo  Float?    @map("unit_cost_last_po")
+  unitCostAvg     Float?    @map("unit_cost_avg")
+  unitCostFifo    Float?    @map("unit_cost_fifo")
+  unitCostStd     Float?    @map("unit_cost_std")
+  amount          Float?    @map("amount")
+  openningQty     Float?    @map("openning_qty")
+  openningCost    Float?    @map("openning_cost")
+  openningAmt     Float?    @map("openning_amt")
+  costIndicator   Int?      @map("cost_indicator")
+  prCostIndicator Boolean?  @map("pr_cost_indicator")
+  flagDel         Boolean   @default(false) @map("flag_del")
+  createdBy       Int?      @map("created_by")
+  createdDate     DateTime? @default(now()) @map("created_date")
+  updatedBy       Int?      @map("updated_by")
+  updatedDate     DateTime? @updatedAt @map("updated_date")
+  deletedBy       Int?      @map("deleted_by")
+  deletedDate     DateTime? @map("deleted_date")
+
+  @@map("iv_store_cost")
+}
+
+model IvStoreLeadTime {
+  ivStoreNo    Int       @id @map("iv_store_no")
+  leadtimeEoq  Int       @map("leadtime_eoq")
+  lastLeadtime Float     @map("last_leadtime")
+  avgLeadtime  Float     @map("avg_leadtime")
+  flagDel      Boolean   @default(false) @map("flag_del")
+  createdBy    Int?      @map("created_by")
+  createdDate  DateTime? @default(now()) @map("created_date")
+  updatedBy    Int?      @map("updated_by")
+  updatedDate  DateTime? @updatedAt @map("updated_date")
+  deletedBy    Int?      @map("deleted_by")
+  deletedDate  DateTime? @map("deleted_date")
+
+  @@map("iv_store_lead_time")
+}
+
+model IvStoreControl {
+  ivStoreNo     Int       @id @map("iv_store_no")
+  abc           String    @map("abc")
+  onAdjFlag     Boolean   @map("on_adj_flag")
+  lastRcvVendor Int       @map("last_rcv_vendor")
+  deptNo        Int       @map("dept_no")
+  moveTypeNo    Int       @map("move_type_no")
+  flagDel       Boolean   @default(false) @map("flag_del")
+  createdBy     Int?      @map("created_by")
+  createdDate   DateTime? @default(now()) @map("created_date")
+  updatedBy     Int?      @map("updated_by")
+  updatedDate   DateTime? @updatedAt @map("updated_date")
+  deletedBy     Int?      @map("deleted_by")
+  deletedDate   DateTime? @map("deleted_date")
+
+  @@map("iv_store_control")
+}
+
+model IvStoreText {
+  ivStoreNo   Int       @id @map("iv_store_no")
+  text1       String?   @map("text1")
+  text2       String?   @map("text2")
+  text3       String?   @map("text3")
+  number1     Float?    @map("number1")
+  number2     Float?    @map("number2")
+  date1       DateTime? @map("date1")
+  date2       DateTime? @map("date2")
+  logic1      Boolean?  @map("logic1")
+  logic2      Boolean?  @map("logic2")
+  flagDel     Boolean   @default(false) @map("flag_del")
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@map("ivStoreText")
+}
+
+model Store {
+  storeNo       Int       @id @default(autoincrement())
+  storeCode     String
+  storeName     String
+  siteNo        Int?
+  companyNo     Int?
+  approvePerson Int?
+  isActive      Boolean   @default(true) @map("is_active")
+  createUser    Int?
+  createDate    DateTime?
+  updateUser    Int?
+  updateDate    DateTime?
+  deleteUser    Int?
+  deleteDate    DateTime?
+
+  @@map("store")
+}
+
+model IvUnit {
+  ivUnitNo   Int       @id @default(autoincrement())
+  ivUnitCode String
+  ivUnitName String
+  siteNo     Int?
+  companyNo  Int?
+  isActive   Boolean   @default(true) @map("is_active")
+  createUser Int?
+  createDate DateTime?
+  updateUser Int?
+  updateDate DateTime?
+  deleteUser Int?
+  deleteDate DateTime?
+
+  @@map("ivUnit")
+}
+
+model IvType {
+  ivTypeNo     Int       @id @default(autoincrement())
+  ivTypeCode   String
+  ivTypeName   String
+  ivTypeParent Int?
+  siteNo       Int?
+  companyNo    Int?
+  isActive     Boolean   @default(true) @map("is_active")
+  createUser   Int?
+  createDate   DateTime?
+  updateUser   Int?
+  updateDate   DateTime?
+  deleteUser   Int?
+  deleteDate   DateTime?
+
+  ivTypeTechs IvTypeTech[]
+
+  @@map("ivType")
+}
+
+model TechData {
+  techNo      Int       @id @default(autoincrement()) @map("tech_no")
+  techCode    String?   @map("tech_code")
+  techName    String?   @map("tech_name")
+  techUnit    String?   @map("tech_unit")
+  isActive    Boolean?  @default(true) @map("is_active")
+  siteNo      Int?      @map("site_no")
+  companyNo   Int?      @map("company_no")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  ivTypeTechs IvTypeTech[]
+  ivTechs     IvTech[]
+
+  @@map("tech_data")
+}
+
+model IvTypeTech {
+  ivTypeTechNo Int       @id @default(autoincrement()) @map("iv_type_tech_no")
+  ivTypeNo     Int?      @map("iv_type_no")
+  techNo       Int?      @map("tech_no")
+  techSeq      Int?      @map("tech_seq")
+  valueTech    String?   @map("value_tech")
+  isActive     Boolean?  @default(true) @map("is_active")
+  createdDate  DateTime? @default(now()) @map("created_date")
+  createdBy    Int?      @map("created_by")
+  updatedDate  DateTime? @updatedAt @map("updated_date")
+  updatedBy    Int?      @map("updated_by")
+  deletedDate  DateTime? @map("deleted_date")
+  deletedBy    Int?      @map("deleted_by")
+
+  techData       TechData? @relation(fields: [techNo], references: [techNo])
+  ivType         IvType?   @relation(fields: [ivTypeIvTypeNo], references: [ivTypeNo])
+  ivTypeIvTypeNo Int?
+
+  @@map("iv_type_tech")
+}
+
+model IvTech {
+  ivTechNo    Int       @id @default(autoincrement()) @map("iv_tech_no")
+  partNo      Int?      @map("part_no")
+  techNo      Int?      @map("tech_no")
+  techSeq     Int?      @map("tech_seq")
+  valueTech   String?   @map("value_tech")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  techData TechData? @relation(fields: [techNo], references: [techNo])
+
+  @@map("iv_tech")
+}
+
+model IvRQHS {
+  trhNo           Int       @id @default(autoincrement()) @map("trh_no")
+  trhCode         String?   @map("trh_code")
+  trDate          DateTime? @map("tr_date")
+  trTypeNo        Int?      @map("tr_type_no")
+  deptNo          Int?      @map("dept_no")
+  storeNo         Int?      @map("store_no")
+  requestBy       Int?      @map("request_by")
+  approveBy       Int?      @map("approve_by")
+  approveDate     DateTime? @map("approve_date")
+  actionBy        Int?      @map("action_by")
+  actionDate      DateTime? @map("action_date")
+  trStatusNo      Int?      @map("tr_status_no")
+  wfStatusCode    String?   @map("wf_status_code")
+  ivTransTypeCode String?   @map("iv_trans_type_code")
+  flagDel         Boolean?  @map("flag_del")
+  createdBy       Int?      @map("created_by")
+  createdDate     DateTime? @default(now()) @map("created_date")
+  updatedBy       Int?      @map("updated_by")
+  updatedDate     DateTime? @updatedAt @map("updated_date")
+  flagWaitStatus  Boolean?  @map("flag_wait_status")
+  approveByP      Int?      @map("approve_by_p")
+  approveDateP    DateTime? @map("approve_date_p")
+  total           Float?    @map("total") @db.DoublePrecision
+  vat             Float?    @map("vat") @db.DoublePrecision
+  grandTotal      Float?    @map("grand_total") @db.DoublePrecision
+  vendorNo        Int?      @map("vendor_no")
+  storeYear       String?   @map("store_year")
+  storeMonth      String?   @map("store_month")
+  remark          String?   @map("remark")
+  deptOwnerNo     Int?      @map("dept_owner_no")
+  costCenterNo    Int?      @map("cost_center_no")
+  siteNo          Int?      @map("site_no")
+  accountNo       Int?      @map("account_no")
+  accountCrNo     Int?      @map("account_cr_no")
+  waitApproveBy   Int?      @map("wait_approve_by")
+  trDocType       Int?      @map("tr_doc_type")
+  stage           Int?      @map("stage")
+  companyNo       Int?      @map("company_no")
+  deletedBy       Int?      @map("deleted_by")
+  deletedDate     DateTime? @map("deleted_date")
+  invoiceNo       String?   @map("invoice_no")
+  warehouse       Int?      @map("warehouse")
+  eta             DateTime? @map("eta")
+  @@map("iv_rqhs")
+}
+
+model IvRQDS {
+  trdNo            Int       @id @default(autoincrement()) @map("trd_no")
+  trhNo            Int       @map("trh_no")
+  trdCode          String?   @map("trd_code")
+  trdDate          DateTime? @map("trd_date")
+  trRefNo          Int?      @map("tr_ref_no")
+  trRefType        Int?      @map("tr_ref_type")
+  partTypeCode     String?   @map("part_type_code") @db.VarChar(2)
+  storeNo          Int?      @map("store_no")
+  partNo           Int?      @map("part_no")
+  userPartCode     String?   @map("user_part_code")
+  userPartName     String?   @map("user_part_name")
+  qtyReq           Float?    @default(0) @map("qty_req")
+  qtyConfirm       Float?    @default(0) @map("qty_confirm")
+  qtyProcess       Float?    @default(0) @map("qty_process")
+  qtyIssue         Float?    @default(0) @map("qty_issue")
+  qtyPend          Float?    @default(0) @map("qty_pend")
+  qtyRejected      Float?    @default(0) @map("qty_rejected")
+  isReplacement    Boolean?  @map("is_replacement")
+  cost             Float?    @map("cost")
+  amount           Float?    @map("amount")
+  costReceipt      Float?    @map("cost_receipt")
+  amountReceipt    Float?    @map("amount_receipt")
+  woNo             Int?      @map("wo_no")
+  puNo             Int?      @map("pu_no")
+  eqNo             Int?      @map("eq_no")
+  costCenterNo     Int?      @map("cost_center_no")
+  woMaterialNo     Int?      @map("wo_material_no")
+  accNo            Int?      @map("acc_no")
+  vendorNo         Int?      @map("vendor_no")
+  remark           String?   @map("remark")
+  status           Int?      @map("status")
+  unitRatio        Float?    @map("unit_ratio")
+  poNo             Int?      @map("po_no")
+  doNo             Int?      @map("do_no")
+  flagDel          Boolean?  @map("flag_del")
+  createdBy        Int?      @map("created_by")
+  createdDate      DateTime? @default(now()) @map("created_date")
+  updatedBy        Int?      @map("updated_by")
+  updatedDate      DateTime? @updatedAt @map("updated_date")
+  unitReceipt      Int?      @map("unit_receipt")
+  monetaryCode     String?   @map("monetary_code") @db.VarChar(5)
+  prUnitNo         Int?      @map("pr_unit_no")
+  serviceLevelFlag Boolean?  @map("service_level_flag")
+  prPurDoc         String?   @map("pr_pur_doc")
+  ivGroupNo        Int?      @map("iv_group_no")
+  ivTypeNo         Int?      @map("iv_type_no")
+  requestDate      DateTime? @map("request_date")
+  refCode          String?   @map("ref_code")
+  notApproveQty    Boolean?  @map("not_approve_qty")
+  monetaryRate     Float?    @map("monetary_rate")
+  note             String?   @map("note") @db.Text
+  noteCancel       String?   @map("note_cancel") @db.Text
+  qtyCount         Float?    @default(0) @map("qty_count")
+  qtyAdj           Float?    @map("qty_adj")
+  accountNo        Int?      @map("account_no")
+  accountCrNo      Int?      @map("account_cr_no")
+  deletedBy        Int?      @map("deleted_by")
+  deletedDate      DateTime? @map("deleted_date")
+  img              String?   @map("img")
+
+  @@map("iv_rqds")
+}
+
+model FlowRoutingSR {
+  woFRoutingNo    Int     @id @default(autoincrement()) @map("WOFRoutingNo")
+  wfStepApproveNo Int     @map("WFStepApproveNo")
+  stepOrder       Int?    @map("StepOrder")
+  stepType        String? @map("StepType") @db.VarChar(250)
+  stepDesc        String? @map("StepDesc") @db.VarChar(250)
+  companyNo       Int?    @map("company_no")
+  siteNo          Int?    @map("site_no")
+
+  @@index([wfStepApproveNo, stepOrder], map: "ix_flow_routing_sr_step")
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("flow_Routing_SR")
+}
+
+model SRHistory {
+  id          Int      @id @default(autoincrement()) @map("ID")
+  trhNo       Int      @map("TRHNo")
+  srCode      String   @map("SRCode") @db.VarChar(255)
+  timestamp   DateTime @default(now()) @map("TIMESTAMP")
+  type        String   @map("TYPE") @db.VarChar(255)
+  actionBy    Int      @map("ACTION_BY")
+  detail      String?  @map("DETAIL") @db.Text
+  stage       Int?     @map("stage")
+  actionName  String?  @map("action_name")
+  actionValue Boolean? @map("action_value")
+  companyNo   Int?     @map("company_no")
+  siteNo      Int?     @map("site_no")
+
+  @@index([srCode], map: "ix_sr_history_srcode")
+  @@index([timestamp], map: "ix_sr_history_ts")
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("sr_History")
+}
+
+model IvReplace {
+  ivReplaceNo Int       @id @default(autoincrement()) @map("iv_replace_no")
+  partNo      Int       @map("part_no")
+  ivRepNo     Int       @map("iv_rep_no")
+  flagDel     Boolean   @default(false) @map("flag_del")
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@map("ivReplace")
+}
+
+model TrStatus {
+  trStatusNo   Int      @id @map("tr_status_no")
+  trStatusCode String?  @map("tr_status_code")
+  trStatusName String?  @map("tr_status_name")
+  siteNo       Int?     @map("site_no")
+  companyNo    Int?     @map("company_no")
+  isActive     Boolean? @map("is_active")
+  updateUser   Int?     @map("update_user")
+  updateDate   String?  @map("update_date")
+
+  @@map("tr_status")
+}
+
+model TrType {
+  trTypeNo   Int       @id @map("tr_type_no")
+  trDocType  Int?      @map("tr_doc_type")
+  trTypeCode String?   @map("tr_type_code")
+  trTypeName String?   @map("tr_type_name")
+  factor     String?   @map("factor")
+  flagDel    String?   @map("flag_del")
+  updateUser Int?      @map("update_user")
+  updateDate String?   @map("update_date")
+  createdAt  DateTime? @map("created_at")
+  updatedAt  DateTime? @map("updated_at")
+  companyNo  Int?      @map("company_no")
+  siteNo     Int?      @map("site_no")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("tr_type")
+}
+
+model DocCode {
+  docNo         Int       @id @default(autoincrement()) @map("doc_no")
+  docName       String    @map("doc_name")
+  moduleName    String?   @map("module_name")
+  docType       String?   @map("doc_type")
+  useMonth      Boolean?  @map("use_month")
+  useYear       Boolean?  @map("use_year")
+  useDay        Boolean?  @map("use_day")
+  useDept       Boolean?  @map("use_dept")
+  useSite       Boolean?  @map("use_site")
+  useRunning    Boolean?  @map("use_running")
+  prefix        String    @map("prefix")
+  format        String    @map("format")
+  year          Int?      @map("year")
+  month         Int?      @map("month")
+  lastRun       Int?      @map("last_run")
+  ordinalNumber Int?      @map("ordinal_number")
+  separetChar   String?   @map("separet_char")
+  resetCycle    Int?      @map("reset_cycle")
+  siteNo        Int       @map("site_no")
+  deptNo        Int?      @map("dept_no")
+  resetDate     DateTime? @map("reset_date")
+  isLock        Boolean   @default(false) @map("is_lock")
+  companyNo     Int       @map("company_no")
+
+  @@unique([docType, siteNo, companyNo])
+  @@map("doc_code")
+}
+
+model IvTRHead {
+  trhNo           Int       @id @default(autoincrement()) @map("trh_no")
+  trhCode         String?   @map("trh_code") @db.VarChar(20)
+  trDate          DateTime? @map("tr_date")
+  trTypeNo        Int       @map("tr_type_no")
+  deptNo          Int?      @map("dept_no")
+  storeNo         Int       @map("store_no")
+  requestBy       Int?      @map("request_by")
+  requestDate     DateTime? @map("request_date")
+  approveBy       Int?      @map("approve_by")
+  approveDate     DateTime? @map("approve_date")
+  actionBy        Int?      @map("action_by")
+  actionDate      DateTime? @map("action_date")
+  vendorNo        Int?      @map("vendor_no")
+  flagHis         Boolean?  @map("flag_his")
+  processDate     DateTime? @map("process_date")
+  trStatusNo      Int?      @map("tr_status_no")
+  poNo            String?   @map("po_no") @db.VarChar(20)
+  doNo            String?   @map("do_no") @db.VarChar(20)
+  flagDel         Boolean?  @map("flag_del")
+  createdBy       Int?      @map("created_by")
+  createdDate     DateTime? @default(now()) @map("created_date")
+  updatedBy       Int?      @map("updated_by")
+  updatedDate     DateTime? @updatedAt @map("updated_date")
+  docDate         DateTime? @map("doc_date")
+  refTrhNo        Int?      @map("ref_trh_no")
+  storeYear       String?   @map("store_year") @db.VarChar(4)
+  storeMonth      String?   @map("store_month") @db.VarChar(2)
+  amountRealTotal Float?    @map("amount_real_total")
+  remark          String?   @map("remark") @db.VarChar(255)
+  siteNo          Int?      @map("site_no")
+  companyNo       Int?      @map("company_no")
+  trDocType       Int?      @map("tr_doc_type")
+  warehouse       Int?      @map("warehouse")
+  invoiceNo       String?   @map("invoice_no")
+
+  @@map("iv_trhead")
+}
+
+model IvTRDetail {
+  trdNo              Int       @id @default(autoincrement()) @map("trd_no")
+  trhNo              Int       @map("trh_no")
+  trdCode            String?   @map("trd_code") @db.VarChar(20)
+  trdDate            DateTime? @map("trd_date")
+  trdTime            DateTime? @map("trd_time")
+  trRefNo            Int?      @map("tr_ref_no")
+  trRefType          Int?      @map("tr_ref_type")
+  partTypeCode       String?   @map("part_type_code") @db.VarChar(2)
+  storeNo            Int?      @map("store_no")
+  partNo             Int?      @map("part_no")
+  userPartCode       String?   @map("user_part_code")
+  userPartName       String?   @map("user_part_name")
+  qty                Float?    @map("qty")
+  cost               Float?    @map("cost")
+  costAvg            Float?    @map("cost_avg")
+  amount             Float?    @map("amount")
+  qtyReceipt         Float?    @map("qty_receipt")
+  costReceipt        Float?    @map("cost_receipt")
+  unitReceipt        Int?      @map("unit_receipt")
+  amountReceipt      Float?    @map("amount_receipt")
+  unitRatio          Float?    @map("unit_ratio")
+  poNo               String?   @map("po_no") @db.VarChar(20)
+  doNo               String?   @map("do_no") @db.VarChar(20)
+  costCenterNo       Int?      @map("cost_center_no")
+  woNo               Int?      @map("wo_no")
+  puNo               Int?      @map("pu_no")
+  eqNo               Int?      @map("eq_no")
+  accountNo          Int?      @map("account_no")
+  accountCrNo        Int?      @map("account_cr_no")
+  budgetNo           Int?      @map("budget_no")
+  expNo              Int?      @map("exp_no")
+  remark             String?   @map("remark")
+  lotNo              String?   @map("lot_no")
+  adjType            String?   @map("adj_type") @db.VarChar(1)
+  adjValue           Float?    @map("adj_value")
+  qtyBefore          Float?    @map("qty_before")
+  costBefore         Float?    @map("cost_before")
+  amountBefore       Float?    @map("amount_before")
+  qtyAfter           Float?    @map("qty_after")
+  costAfter          Float?    @map("cost_after")
+  amountAfter        Float?    @map("amount_after")
+  seqProcess         Int?      @map("seq_process")
+  qtyRecBalance      Float?    @map("qty_rec_balance")
+  costCalcFlag       Boolean?  @map("cost_calc_flag")
+  flagDel            Boolean?  @map("flag_del")
+  createdBy          Int?      @map("created_by")
+  updatedBy          Int?      @map("updated_by")
+  moveTypeNo         Int?      @map("move_type_no")
+  process            Boolean?  @map("process")
+  docRefNo           Int?      @map("doc_ref_no")
+  storeLocNo         Int?      @map("store_loc_no")
+  requestDate        DateTime? @map("request_date")
+  deptNo             Int?      @map("dept_no")
+  requestBy          Int?      @map("request_by")
+  wrNo               Int?      @map("wr_no")
+  qPending           Float?    @map("q_pending")
+  costIndicator      Int?      @map("cost_indicator")
+  multiplier         Int?      @map("multiplier")
+  unitCostStd        Float?    @map("unit_cost_std")
+  qtyStoreLogBefore  Float?    @map("qty_store_log_before")
+  qtyStoreLogAfter   Float?    @map("qty_store_log_after")
+  qfifoPending       Float?    @map("qfifo_pending")
+  poCode             String?   @map("po_code")
+  poLineNo           String?   @map("po_line_no")
+  monetaryCode       String?   @map("monetary_code") @db.VarChar(5)
+  monetaryRate       Float?    @map("monetary_rate")
+  refAdjReceiptTrdNo Int?      @map("ref_adj_receipt_trd_no")
+  costReal           Float?    @map("cost_real")
+  amountReal         Float?    @map("amount_real")
+  amountFiFo         Float?    @map("amount_fifo")
+  adjTypePlus        String?   @map("adj_type_plus") @db.VarChar(1)
+  prPurdoc           String?   @map("pr_pur_doc")
+  trTypeNo           Int?      @map("tr_type_no")
+  currency           String?   @map("currency")
+  trRefhNo           Int?      @map("tr_refh_no")
+  expirationDate     DateTime? @map("expiration_date")
+  status             Int?      @map("status")
+  vendorNo           Int?      @map("vendor_no")
+  createdDate        DateTime? @default(now()) @map("created_date")
+  updatedDate        DateTime? @updatedAt @map("updated_date")
+  prUnitNo           Int?      @map("pr_unit_no")
+  serviceLevelFlag   Boolean?  @map("service_level_flag")
+  ivGroupNo          Int?      @map("iv_group_no")
+  ivTypeNo           Int?      @map("iv_type_no")
+  refCode            String?   @map("ref_code")
+  notApproveQty      Boolean?  @map("not_approve_qty")
+  note               String?   @map("note") @db.Text
+  noteCancel         String?   @map("note_cancel") @db.Text
+  qtyCount           Float?    @map("qty_count")
+  qtyAdj             Float?    @map("qty_adj")
+
+  @@map("iv_trdetail")
+}
+
+model IVSerial {
+  ivSerialNo  Int       @id @default(autoincrement()) @map("iv_serial_no")
+  serialNo    String    @map("serial_no")
+  partNo      Int?      @map("part_no")
+  storeNo     Int?      @map("store_no")
+  flagDel     Boolean?  @default(false) @map("flag_del")
+  trDisNo     Int?      @map("tr_dis_no")
+  trDreNo     Int?      @map("tr_dre_no") // Reference to IvTRDetail
+  createdBy   Int?      @map("created_by")
+  updatedBy   Int?      @map("updated_by")
+  deletedBy   Int?      @map("deleted_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedDate DateTime? @map("deleted_date")
+
+  @@map("iv_serial")
+}
+
+model SysParameter1 {
+  paraRunNo        Int    @id @default(autoincrement()) @map("pararunno")
+  paraNo           String @map("PARANO")
+  paraGroup        Int    @map("PARAGROUP")
+  paraName         String @map("PARANAME")
+  modul            String @map("MODUL_")
+  flagSys          String @map("FLAGSYS")
+  prefix           String @map("PREFIX")
+  useYear          String @map("UseYear")
+  useMonth         String @map("UseMonth")
+  separetChar      String @map("SeparetChar")
+  yearNo           String @map("YearNo")
+  lastRunNo        Int    @map("LAST_RUNNO")
+  ordinalRunNo     Int    @map("ORDINAL_RUNNO")
+  defaTable        String @map("DEFATABLE")
+  defaValue        String @map("DEFAVALUE")
+  isDocCodeRunning String @map("IsDocCodeRunning")
+  sizeOfField      Int    @map("SizeOfField")
+  docFormat        String @map("Doc_Format")
+  docLastNo        String @map("Doc_LastNo")
+  useZeroBeforeNo  String @map("UseZeroBeforeNo")
+  siteNo           Int    @map("SiteNo")
+  companyNo        Int?   @map("company_no")
+
+  @@index([companyNo])
+  @@map("Sys_Parameter1")
+}
+
+model IvVendor {
+  ivVendorNo      Int       @id @default(autoincrement()) @map("iv_vendor_No")
+  partNo          Int       @map("part_no")
+  vendorNo        Int       @map("vendor_no")
+  vendorPartCode  String?   @map("vendor_partCode")
+  vendorPartName  String?   @map("vendor_partName")
+  manufacNo       Int?      @map("manufac_no")
+  manufacPartCode String?   @map("manufac_partCode")
+  manufacPartName String?   @map("manufac_partName")
+  model           String?   @map("model")
+  brand           String?   @map("brand")
+  leadtimeDay     Int?      @map("leadtime_day")
+  lastRcvDate     DateTime? @map("last_rcv_date")
+  lastRcvCost     Float?    @map("last_rcv_cost") @db.DoublePrecision
+  preferredFlag   Boolean   @default(false) @map("preferred_flag")
+  flagDel         Boolean   @default(false) @map("flag_del")
+  createdDate     DateTime? @default(now()) @map("created_date")
+  createdBy       Int?      @map("created_by")
+  updatedDate     DateTime? @updatedAt @map("updated_date")
+  updatedBy       Int?      @map("updated_by")
+  deletedDate     DateTime? @map("deleted_date")
+  deletedBy       Int?      @map("deleted_by")
+
+  @@map("iv_vendor")
+}
+
+model IvCatalogAttach {
+  partAttachNo Int       @id @default(autoincrement()) @map("part_attach_no")
+  partNo       Int?      @map("part_no")
+  fileType     String?   @map("file_type")
+  docName      String?   @map("doc_name")
+  extension    String?   @map("extension")
+  url          String?   @map("url")
+  size         Int?      @map("size")
+  attachType   String?   @map("attach_type")
+  createdDate  DateTime? @default(now()) @map("created_date")
+  createdBy    Int?      @map("created_by")
+  updatedDate  DateTime? @updatedAt @map("updated_date")
+  updatedBy    Int?      @map("updated_by")
+  deletedDate  DateTime? @map("deleted_date")
+  deletedBy    Int?      @map("deleted_by")
+
+  @@map("iv_catalog_attach")
+}
+
+model IVApproveTask {
+  id          Int       @id @default(autoincrement()) @map("ID")
+  trHNo       Int       @map("trh_no")
+  stage       Int?      @map("stage")
+  approver    Int?      @map("approver")
+  approveDate DateTime? @map("approve_date")
+  approveRole String?   @map("approve_role") @db.VarChar(50)
+  statusCode  String?   @map("status_code") @db.VarChar(20)
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  companyNo   Int?      @map("company_no")
+  siteNo      Int?      @map("site_no")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("iv_approve_task")
+}
+
+// ─── CQRS Read Models ───────────────────────────────────────────────
+
+model ReadIvCatalog {
+  partNo      Int      @id @map("part_no")
+  partCode    String   @map("part_code")
+  partName    String   @map("part_name")
+  partDesc    String?  @map("part_desc")
+  serialCtrl  Boolean? @map("serial_ctrl")
+  eqXref      Boolean? @map("eq_xref")
+  vendorXref  Boolean? @map("vendor_xref")
+  partReplace Int?     @map("part_replace")
+  abcCode     String?  @map("abc_code")
+  xyzCode     String?  @map("xyz_code")
+  flagSerial  Boolean  @map("flag_serial")
+  siteNo      Int      @map("site_no")
+  siteCode    String?  @map("site_code")
+  siteName    String?  @map("site_name")
+  companyNo   Int?     @map("company_no")
+  companyCode String?  @map("company_code")
+  companyName String?  @map("company_name")
+  img         String?  @map("img")
+  description String?  @map("description")
+  remark      String?  @map("remark")
+
+  // Denormalized: Classification (mastertable)
+  stockTypeNo   Int?    @map("stock_type_no")
+  stockTypeCode String? @map("stock_type_code")
+  stockTypeName String? @map("stock_type_name")
+
+  ivTypeNo   Int?    @map("iv_type_no")
+  ivTypeCode String? @map("iv_type_code")
+  ivTypeName String? @map("iv_type_name")
+
+  ivGroupNo   Int?    @map("iv_group_no")
+  ivGroupCode String? @map("iv_group_code")
+  ivGroupName String? @map("iv_group_name")
+
+  ivUnitNo   Int?    @map("iv_unit_no")
+  ivUnitCode String? @map("iv_unit_code")
+  ivUnitName String? @map("iv_unit_name")
+
+  // Denormalized: TextClass (local join)
+  text1   String?   @map("text1")
+  text2   String?   @map("text2")
+  text3   String?   @map("text3")
+  date1   DateTime? @map("date1")
+  date2   DateTime? @map("date2")
+  logic1  Boolean?  @map("logic1")
+  logic2  Boolean?  @map("logic2")
+  number1 Float?    @map("number1")
+  number2 Float?    @map("number2")
+
+  // Denormalized: Preferred Vendor (local query)
+  preferredVendorNo   Int?    @map("preferred_vendor_no")
+  preferredVendorCode String? @map("preferred_vendor_code")
+  preferredVendorName String? @map("preferred_vendor_name")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@index([partCode])
+  @@index([partName])
+  @@index([siteNo])
+  @@index([stockTypeNo])
+  @@index([ivTypeNo])
+  @@index([ivGroupNo])
+  @@index([ivUnitNo])
+  @@index([deletedDate])
+  @@map("read_iv_catalog")
+}
+
+model ReadIvStore {
+  ivStoreNo   Int     @id @map("iv_store_no")
+  storeNo     Int     @map("store_no")
+  partNo      Int     @map("part_no")
+  binLocation String? @map("bin_location")
+
+  // Store reference (mastertable gRPC)
+  storeCode String? @map("store_code")
+  storeName String? @map("store_name")
+
+  // Part reference (local IvCatalog)
+  partCode String? @map("part_code")
+  partName String? @map("part_name")
+
+  // Flattened IvStoreQty
+  qtyReserve    Float?    @map("qty_reserve")
+  qtyOnHand     Float?    @map("qty_on_hand")
+  qtyBorrow     Float?    @map("qty_borrow")
+  qtyPending    Float?    @map("qty_pending")
+  qtyPr         Float?    @map("qty_pr")
+  qtyPo         Float?    @map("qty_po")
+  qtyRcv        Float?    @map("qty_rcv")
+  qtyMr         Float?    @map("qty_mr")
+  qtyReq        Float?    @map("qty_req")
+  qtyMin        Float?    @map("qty_min")
+  qtyMax        Float?    @map("qty_max")
+  qtyEoq        Float?    @map("qty_eoq")
+  qtyReorder    Float?    @map("qty_reorder")
+  qtyTr         Float?    @map("qty_tr")
+  toBeIssueQty  Float?    @map("to_be_issue_qty")
+  lastIssueDate DateTime? @map("last_issue_date")
+  lastRcvDate   DateTime? @map("last_rcv_date")
+
+  // Flattened IvStoreCost
+  unitCost        Float?   @map("unit_cost")
+  multiplier      Float?   @map("multiplier")
+  unitCostLastPo  Float?   @map("unit_cost_last_po")
+  unitCostAvg     Float?   @map("unit_cost_avg")
+  unitCostFifo    Float?   @map("unit_cost_fifo")
+  unitCostStd     Float?   @map("unit_cost_std")
+  amount          Float?   @map("amount")
+  openningQty     Float?   @map("openning_qty")
+  openningCost    Float?   @map("openning_cost")
+  openningAmt     Float?   @map("openning_amt")
+  costIndicator   Int?     @map("cost_indicator")
+  prCostIndicator Boolean? @map("pr_cost_indicator")
+
+  // Flattened IvStoreLeadTime
+  leadtimeEoq  Int?   @map("leadtime_eoq")
+  lastLeadtime Float? @map("last_leadtime")
+  avgLeadtime  Float? @map("avg_leadtime")
+
+  // Flattened IvStoreControl
+  abc           String?  @map("abc")
+  onAdjFlag     Boolean? @map("on_adj_flag")
+  lastRcvVendor Int?     @map("last_rcv_vendor")
+  deptNo        Int?     @map("dept_no")
+  moveTypeNo    Int?     @map("move_type_no")
+
+  // Flattened IvStoreText (prefixed to avoid collision)
+  storeText1   String?   @map("store_text1")
+  storeText2   String?   @map("store_text2")
+  storeText3   String?   @map("store_text3")
+  storeNumber1 Float?    @map("store_number1")
+  storeNumber2 Float?    @map("store_number2")
+  storeDate1   DateTime? @map("store_date1")
+  storeDate2   DateTime? @map("store_date2")
+  storeLogic1  Boolean?  @map("store_logic1")
+  storeLogic2  Boolean?  @map("store_logic2")
+
+  // Tenancy
+  companyNo   Int?      @map("company_no")
+  siteNo      Int?      @map("site_no")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@index([storeNo])
+  @@index([partNo])
+  @@index([partCode])
+  @@index([qtyOnHand])
+  @@index([deletedDate])
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("read_iv_store")
+}
+
+// Read Model 3: ReadStockRequest (SR Header)
+model ReadStockRequest {
+  trhNo        Int       @id @map("trh_no")
+  trhCode      String?   @map("trh_code")
+  trDate       DateTime? @map("tr_date")
+  trDocType    Int?      @map("tr_doc_type")
+  siteNo       Int?      @map("site_no")
+  siteCode     String?   @map("site_code")
+  siteName     String?   @map("site_name")
+  companyNo    Int?      @map("company_no")
+  companyCode  String?   @map("company_code")
+  companyName  String?   @map("company_name")
+  remark       String?   @map("remark")
+  stage        Int?      @map("stage")
+  wfStatusCode String?   @map("wf_status_code")
+  total        Float?    @map("total") @db.DoublePrecision
+  vat          Float?    @map("vat") @db.DoublePrecision
+  grandTotal   Float?    @map("grand_total") @db.DoublePrecision
+
+  // Store (mastertable gRPC)
+  storeNo   Int?    @map("store_no")
+  storeCode String? @map("store_code")
+  storeName String? @map("store_name")
+
+  // Department (organization gRPC)
+  deptNo   Int?    @map("dept_no")
+  deptCode String? @map("dept_code")
+  deptName String? @map("dept_name")
+
+  // Dept Owner (organization gRPC)
+  deptOwnerNo   Int?    @map("dept_owner_no")
+  deptOwnerCode String? @map("dept_owner_code")
+  deptOwnerName String? @map("dept_owner_name")
+
+  // Cost Center (organization gRPC)
+  costCenterNo   Int?    @map("cost_center_no")
+  costCenterCode String? @map("cost_center_code")
+  costCenterName String? @map("cost_center_name")
+
+  // Requester (organization gRPC)
+  requestBy     Int?    @map("request_by")
+  requestByCode String? @map("request_by_code")
+  requestByName String? @map("request_by_name")
+
+  // Status (mastertable gRPC)
+  trStatusNo   Int?    @map("tr_status_no")
+  trStatusCode String? @map("tr_status_code")
+  trStatusName String? @map("tr_status_name")
+
+  // Approver (organization gRPC)
+  approveBy     Int?      @map("approve_by")
+  approveByCode String?   @map("approve_by_code")
+  approveByName String?   @map("approve_by_name")
+  approveDate   DateTime? @map("approve_date")
+
+  // Vendor (vendors gRPC — deferred)
+  vendorNo   Int?    @map("vendor_no")
+  vendorCode String? @map("vendor_code")
+  vendorName String? @map("vendor_name")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@index([trhCode])
+  @@index([storeNo])
+  @@index([deptNo])
+  @@index([trStatusNo])
+  @@index([siteNo])
+  @@index([trDate])
+  @@index([deletedDate])
+  @@map("read_stock_request")
+}
+
+// Read Model 4: ReadStockRequestDetail (SR Line Item)
+model ReadStockRequestDetail {
+  trdNo      Int       @id @map("trd_no")
+  trhNo      Int       @map("trh_no")
+  trdCode    String?   @map("trd_code")
+  trdDate    DateTime? @map("trd_date")
+  storeNo    Int?      @map("store_no")
+  qtyReq     Float?    @map("qty_req")
+  qtyConfirm Float?    @map("qty_confirm")
+  qtyProcess Float?    @map("qty_process")
+  qtyIssue   Float?    @map("qty_issue")
+  qtyPend    Float?    @map("qty_pend")
+  cost       Float?    @map("cost")
+  amount     Float?    @map("amount")
+  remark     String?   @map("remark")
+  status     Int?      @map("status")
+
+  // Part (local IvCatalog)
+  partNo   Int?    @map("part_no")
+  partCode String? @map("part_code")
+  partName String? @map("part_name")
+
+  // Store (mastertable gRPC)
+  storeCode String? @map("store_code")
+  storeName String? @map("store_name")
+
+  // WO (cedar7-wo gRPC)
+  woNo   Int?    @map("wo_no")
+  woCode String? @map("wo_code")
+
+  // Equipment (zentrix gRPC)
+  eqNo   Int?    @map("eq_no")
+  eqCode String? @map("eq_code")
+  eqName String? @map("eq_name")
+
+  // Cost Center (organization gRPC)
+  costCenterNo   Int?    @map("cost_center_no")
+  costCenterCode String? @map("cost_center_code")
+  costCenterName String? @map("cost_center_name")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+
+  @@index([trhNo])
+  @@index([partNo])
+  @@index([woNo])
+  @@index([eqNo])
+  @@index([storeNo])
+  @@map("read_stock_request_detail")
+}
+
+// Read Model 5: ReadIvTransaction (Transfer/Transaction Header)
+model ReadIvTransaction {
+  trhNo       Int       @id @map("trh_no")
+  trhCode     String?   @map("trh_code")
+  trDate      DateTime? @map("tr_date")
+  trDocType   Int?      @map("tr_doc_type")
+  siteNo      Int?      @map("site_no")
+  siteCode    String?   @map("site_code")
+  siteName    String?   @map("site_name")
+  companyNo   Int?      @map("company_no")
+  companyCode String?   @map("company_code")
+  companyName String?   @map("company_name")
+  poNo        String?   @map("po_no")
+  doNo        String?   @map("do_no")
+  remark      String?   @map("remark")
+
+  // Store (mastertable gRPC)
+  storeNo   Int     @map("store_no")
+  storeCode String? @map("store_code")
+  storeName String? @map("store_name")
+
+  // Denormalized: Related work order / productive unit / equipment / cost center
+  woNo           Int?    @map("wo_no")
+  woCode         String? @map("wo_code")
+  puNo           Int?    @map("pu_no")
+  puCode         String? @map("pu_code")
+  puName         String? @map("pu_name")
+  eqNo           Int?    @map("eq_no")
+  eqCode         String? @map("eq_code")
+  eqName         String? @map("eq_name")
+  costCenterNo   Int?    @map("cost_center_no")
+  costCenterCode String? @map("cost_center_code")
+  costCenterName String? @map("cost_center_name")
+
+  // Department (organization gRPC)
+  deptNo   Int?    @map("dept_no")
+  deptCode String? @map("dept_code")
+  deptName String? @map("dept_name")
+
+  // Type (mastertable gRPC)
+  trTypeNo   Int     @map("tr_type_no")
+  trTypeCode String? @map("tr_type_code")
+  trTypeName String? @map("tr_type_name")
+
+  // Status (mastertable gRPC)
+  trStatusNo   Int?    @map("tr_status_no")
+  trStatusCode String? @map("tr_status_code")
+  trStatusName String? @map("tr_status_name")
+
+  // People (organization gRPC)
+  requestBy     Int?    @map("request_by")
+  requestByCode String? @map("request_by_code")
+  requestByName String? @map("request_by_name")
+  approveBy     Int?    @map("approve_by")
+  approveByCode String? @map("approve_by_code")
+  approveByName String? @map("approve_by_name")
+  actionBy      Int?    @map("action_by")
+  actionByCode  String? @map("action_by_code")
+  actionByName  String? @map("action_by_name")
+
+  // Vendor (vendors gRPC — deferred)
+  vendorNo   Int?    @map("vendor_no")
+  vendorCode String? @map("vendor_code")
+  vendorName String? @map("vendor_name")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+
+  @@index([trhCode])
+  @@index([storeNo])
+  @@index([woNo])
+  @@index([puNo])
+  @@index([eqNo])
+  @@index([costCenterNo])
+  @@index([deptNo])
+  @@index([trTypeNo])
+  @@index([trStatusNo])
+  @@index([siteNo])
+  @@index([trDate])
+  @@map("read_iv_transaction")
+}
+
+// Read Model 6: ReadIvTransactionDetail (TR Line Item)
+model ReadIvTransactionDetail {
+  trdNo              Int       @id @map("trd_no")
+  trhNo              Int       @map("trh_no")
+  trdCode            String?   @map("trd_code")
+  trdDate            DateTime? @map("trd_date")
+  trRefNo            Int?      @map("tr_ref_no")
+  trRefType          Int?      @map("tr_ref_type")
+  partTypeCode       String?   @map("part_type_code")
+  userPartCode       String?   @map("user_part_code")
+  userPartName       String?   @map("user_part_name")
+  qty                Float?    @map("qty")
+  cost               Float?    @map("cost")
+  costAvg            Float?    @map("cost_avg")
+  amount             Float?    @map("amount")
+  qtyReceipt         Float?    @map("qty_receipt")
+  costReceipt        Float?    @map("cost_receipt")
+  unitReceipt        Int?      @map("unit_receipt")
+  amountReceipt      Float?    @map("amount_receipt")
+  unitRatio          Float?    @map("unit_ratio")
+  poNo               String?   @map("po_no")
+  doNo               String?   @map("do_no")
+  woNo               Int?      @map("wo_no")
+  woCode             String?   @map("wo_code")
+  puNo               Int?      @map("pu_no")
+  puCode             String?   @map("pu_code")
+  puName             String?   @map("pu_name")
+  eqNo               Int?      @map("eq_no")
+  eqCode             String?   @map("eq_code")
+  eqName             String?   @map("eq_name")
+  accountNo          Int?      @map("account_no")
+  accountCrNo        Int?      @map("account_cr_no")
+  budgetNo           Int?      @map("budget_no")
+  expNo              Int?      @map("exp_no")
+  remark             String?   @map("remark")
+  lotNo              String?   @map("lot_no")
+  adjType            String?   @map("adj_type")
+  adjValue           Float?    @map("adj_value")
+  qtyBefore          Float?    @map("qty_before")
+  costBefore         Float?    @map("cost_before")
+  amountBefore       Float?    @map("amount_before")
+  qtyAfter           Float?    @map("qty_after")
+  costAfter          Float?    @map("cost_after")
+  amountAfter        Float?    @map("amount_after")
+  seqProcess         Int?      @map("seq_process")
+  qtyRecBalance      Float?    @map("qty_rec_balance")
+  costCalcFlag       Boolean?  @map("cost_calc_flag")
+  flagDel            Boolean?  @map("flag_del")
+  moveTypeNo         Int?      @map("move_type_no")
+  process            Boolean?  @map("process")
+  docRefNo           Int?      @map("doc_ref_no")
+  storeLocNo         Int?      @map("store_loc_no")
+  requestDate        DateTime? @map("request_date")
+  wrNo               Int?      @map("wr_no")
+  qPending           Float?    @map("q_pending")
+  costIndicator      Int?      @map("cost_indicator")
+  multiplier         Int?      @map("multiplier")
+  unitCostStd        Float?    @map("unit_cost_std")
+  qtyStoreLogBefore  Float?    @map("qty_store_log_before")
+  qtyStoreLogAfter   Float?    @map("qty_store_log_after")
+  qfifoPending       Float?    @map("qfifo_pending")
+  poCode             String?   @map("po_code")
+  poLineNo           String?   @map("po_line_no")
+  monetaryCode       String?   @map("monetary_code")
+  monetaryRate       Float?    @map("monetary_rate")
+  refAdjReceiptTrdNo Int?      @map("ref_adj_receipt_trd_no")
+  costReal           Float?    @map("cost_real")
+  amountReal         Float?    @map("amount_real")
+  amountFiFo         Float?    @map("amount_fifo")
+  adjTypePlus        String?   @map("adj_type_plus")
+  prPurdoc           String?   @map("pr_pur_doc")
+  currency           String?   @map("currency")
+  trRefhNo           Int?      @map("tr_refh_no")
+  expirationDate     DateTime? @map("expiration_date")
+  status             Int?      @map("status")
+  serviceLevelFlag   Boolean?  @map("service_level_flag")
+  refCode            String?   @map("ref_code")
+  notApproveQty      Boolean?  @map("not_approve_qty")
+  note               String?   @map("note") @db.Text
+  noteCancel         String?   @map("note_cancel") @db.Text
+  qtyCount           Float?    @map("qty_count")
+  qtyAdj             Float?    @map("qty_adj")
+
+  // Denormalized: Header (local IvTRHead)
+  trhCode String? @map("trh_code")
+
+  // Denormalized: Part (local IvCatalog)
+  partNo   Int?    @map("part_no")
+  partCode String? @map("part_code")
+  partName String? @map("part_name")
+
+  // Denormalized: Store (mastertable gRPC)
+  storeNo   Int?    @map("store_no")
+  storeCode String? @map("store_code")
+  storeName String? @map("store_name")
+
+  // Denormalized: Tr Type (mastertable gRPC)
+  trTypeNo   Int?    @map("tr_type_no")
+  trTypeCode String? @map("tr_type_code")
+  trTypeName String? @map("tr_type_name")
+
+  // Denormalized: IvGroup (mastertable gRPC)
+  ivGroupNo   Int?    @map("iv_group_no")
+  ivGroupCode String? @map("iv_group_code")
+  ivGroupName String? @map("iv_group_name")
+
+  // Denormalized: IvType (mastertable gRPC)
+  ivTypeNo   Int?    @map("iv_type_no")
+  ivTypeCode String? @map("iv_type_code")
+  ivTypeName String? @map("iv_type_name")
+
+  // Denormalized: PR Unit (mastertable gRPC — IvUnit)
+  prUnitNo   Int?    @map("pr_unit_no")
+  prUnitCode String? @map("pr_unit_code")
+  prUnitName String? @map("pr_unit_name")
+
+  // Denormalized: Cost Center (organization gRPC)
+  costCenterNo   Int?    @map("cost_center_no")
+  costCenterCode String? @map("cost_center_code")
+  costCenterName String? @map("cost_center_name")
+
+  // Denormalized: Department (organization gRPC)
+  deptNo   Int?    @map("dept_no")
+  deptCode String? @map("dept_code")
+  deptName String? @map("dept_name")
+
+  // Denormalized: Request By (organization gRPC)
+  requestBy     Int?    @map("request_by")
+  requestByCode String? @map("request_by_code")
+  requestByName String? @map("request_by_name")
+
+  // Denormalized: Vendor (vendor gRPC)
+  vendorNo   Int?    @map("vendor_no")
+  vendorCode String? @map("vendor_code")
+  vendorName String? @map("vendor_name")
+
+  // Tenancy
+  companyNo   Int?      @map("company_no")
+  siteNo      Int?      @map("site_no")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+
+  @@index([trhNo])
+  @@index([partNo])
+  @@index([storeNo])
+  @@index([woNo])
+  @@index([puNo])
+  @@index([eqNo])
+  @@index([trTypeNo])
+  @@index([deptNo])
+  @@index([costCenterNo])
+  @@index([trdDate])
+  @@index([status])
+  @@index([flagDel])
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("read_iv_transaction_detail")
+}
+
+// Read Model 7: ReadIvReplace (Replacement Parts)
+model ReadIvReplace {
+  ivReplaceNo Int @id @map("iv_replace_no")
+
+  // Owner part (local IvCatalog)
+  partNo   Int?    @map("part_no")
+  partCode String? @map("part_code")
+  partName String? @map("part_name")
+
+  // Replacement part (local IvCatalog)
+  ivRepNo     Int?    @map("iv_rep_no")
+  repPartCode String? @map("rep_part_code")
+  repPartName String? @map("rep_part_name")
+
+  flagDel Boolean @default(false) @map("flag_del")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@index([partNo])
+  @@index([ivRepNo])
+  @@index([flagDel])
+  @@map("read_iv_replace")
+}
+
+// Read Model 8: ReadIvTech (Part Technical Data)
+model ReadIvTech {
+  ivTechNo Int @id @map("iv_tech_no")
+
+  // Part (local IvCatalog)
+  partNo   Int?    @map("part_no")
+  partCode String? @map("part_code")
+  partName String? @map("part_name")
+
+  // TechData (local)
+  techNo   Int?    @map("tech_no")
+  techCode String? @map("tech_code")
+  techName String? @map("tech_name")
+
+  techSeq   Int?    @map("tech_seq")
+  valueTech String? @map("value_tech")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@index([partNo])
+  @@index([techNo])
+  @@index([deletedDate])
+  @@map("read_iv_tech")
+}
+
+// Read Model 9: ReadIvTypeTech (Inventory Type Technical Data)
+model ReadIvTypeTech {
+  ivTypeTechNo Int @id @map("iv_type_tech_no")
+
+  // IvType (mastertable, remote)
+  ivTypeNo   Int?    @map("iv_type_no")
+  ivTypeCode String? @map("iv_type_code")
+  ivTypeName String? @map("iv_type_name")
+
+  // TechData (local)
+  techNo   Int?    @map("tech_no")
+  techCode String? @map("tech_code")
+  techName String? @map("tech_name")
+
+  techSeq   Int?     @map("tech_seq")
+  valueTech String?  @map("value_tech")
+  isActive  Boolean? @default(true) @map("is_active")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@index([ivTypeNo])
+  @@index([techNo])
+  @@index([deletedDate])
+  @@map("read_iv_type_tech")
+}
+
+// Read Model 10: ReadIvVendor (Vendor Catalog)
+model ReadIvVendor {
+  ivVendorNo Int @id @map("iv_vendor_no")
+
+  // Part (local IvCatalog)
+  partNo   Int     @map("part_no")
+  partCode String? @map("part_code")
+  partName String? @map("part_name")
+
+  // Vendor (remote)
+  vendorNo   Int     @map("vendor_no")
+  vendorCode String? @map("vendor_code")
+  vendorName String? @map("vendor_name")
+
+  vendorPartCode String? @map("vendor_part_code")
+  vendorPartName String? @map("vendor_part_name")
+
+  // Manufacturer (remote, same Vendor entity)
+  manufacNo   Int?    @map("manufac_no")
+  manufacCode String? @map("manufac_code")
+  manufacName String? @map("manufac_name")
+
+  manufacPartCode String? @map("manufac_part_code")
+  manufacPartName String? @map("manufac_part_name")
+
+  model         String?   @map("model")
+  brand         String?   @map("brand")
+  leadtimeDay   Int?      @map("leadtime_day")
+  lastRcvDate   DateTime? @map("last_rcv_date")
+  lastRcvCost   Float?    @map("last_rcv_cost") @db.DoublePrecision
+  preferredFlag Boolean   @default(false) @map("preferred_flag")
+  flagDel       Boolean   @default(false) @map("flag_del")
+
+  // Audit
+  createdDate DateTime? @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@index([partNo])
+  @@index([vendorNo])
+  @@index([manufacNo])
+  @@index([flagDel])
+  @@index([deletedDate])
+  @@map("read_iv_vendor")
+}
+
+// CQRS Transactional Outbox
+model Outbox {
+  id            String    @id @default(uuid()) @db.Uuid
+  aggregateId   String    @map("aggregate_id") @db.VarChar(50)
+  aggregateType String    @map("aggregate_type") @db.VarChar(50)
+  eventType     String    @map("event_type") @db.VarChar(100)
+  routingKey    String    @map("routing_key") @db.VarChar(100)
+  payload       Json
+  occurredAt    DateTime  @map("occurred_at")
+  status        String    @default("PENDING") @map("status") @db.VarChar(20)
+  publishedAt   DateTime? @map("published_at")
+  retryCount    Int       @default(0) @map("retry_count")
+  nextAttemptAt DateTime? @map("next_attempt_at")
+  lastError     String?   @map("last_error") @db.Text
+
+  @@index([status, nextAttemptAt])
+  @@map("outbox")
+}
+
+model IvTransTypes {
+  ivTransTypeCode String  @id @map("iv_trans_type_code")
+  trTypeNo        Int?    @map("tr_type_no")
+  defaultCaption  String? @map("default_caption")
+  interLang       String? @map("inter_lang")
+  localLang       String? @map("local_lang")
+  companyNo       Int?    @map("company_no")
+  siteNo          Int?    @map("site_no")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("iv_trans_types")
+}
+
+model PrStatus {
+  prStatusNo   Int       @id @default(autoincrement()) @map("pr_status_no")
+  prStatusCode String?   @map("pr_status_code")
+  prStatusName String?   @map("pr_status_name")
+  statusAfter  String?   @map("status_after")
+  isActive     Boolean?  @default(false) @map("is_active")
+  createdDate  DateTime? @default(now()) @map("created_date")
+  createdBy    Int?      @map("created_by")
+  updatedDate  DateTime? @updatedAt @map("updated_date")
+  updatedBy    Int?      @map("updated_by")
+  deletedDate  DateTime? @map("deleted_date")
+  deletedBy    Int?      @map("deleted_by")
+  companyNo    Int?      @map("company_no")
+  siteNo       Int?      @map("site_no")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("pr_status")
+}
+
+model GrAttach {
+  grAttachNo  Int       @id @default(autoincrement()) @map("gr_attach_no")
+  fileType    String?   @map("file_type")
+  docName     String?   @map("doc_name")
+  grNo        Int?      @map("gr_no")
+  extension   String?   @map("extension")
+  url         String?   @map("url")
+  size        Int?      @map("size")
+  attachType  String?   @map("attach_type")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("gr_attach")
+}

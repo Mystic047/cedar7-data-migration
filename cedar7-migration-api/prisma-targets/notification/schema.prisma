@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"}
+
+enum CalendarGroup {
+  work_order
+  asset
+  team
+  user
+}
+
+enum CalendarSourceType {
+  work_order
+  google
+}
+
+model CalendarEvent {
+  id             Int                 @id @default(autoincrement()) @map("calendar_event_no")
+  title          String              @map("title")
+  allDay         Boolean             @default(false) @map("all_day")
+  start          DateTime            @map("start")
+  end            DateTime?           @map("end")
+  description    String?             @map("description")
+  location       String?             @map("location")
+  calendarGroup  CalendarGroup?      @map("calendar_group")
+  priority       Int?                @map("priority")
+  sourceType     CalendarSourceType? @map("source_type")
+  sourceRefId    String?             @map("source_ref_id")
+  additionalData Json?               @map("additional_data")
+  createDate     DateTime?           @default(now()) @map("created_date")
+  updateDate     DateTime?           @map("updated_date")
+  deleteDate     DateTime?           @map("deleted_date")
+
+  @@map("calendar_event")
+}
+
+model Notification {
+  id         Int       @id @default(autoincrement()) @map("noti_no")
+  title      String?   @map("title")
+  payload    String    @map("payload")
+  type       String?   @map("type")
+  topic      String    @map("topic")
+  receiver   Int       @map("receiver")
+  isRead     Boolean?  @default(false) @map("is_read")
+  createDate DateTime? @default(now()) @map("created_date")
+  updateDate DateTime? @map("updated_date")
+  deleteDate DateTime? @map("deleted_date")
+
+  @@map("notification") // Map the model itself to the actual table name
+}
+

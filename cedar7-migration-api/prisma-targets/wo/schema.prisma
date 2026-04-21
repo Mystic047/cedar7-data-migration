@@ -1,0 +1,1152 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"}
+
+model Wo {
+  woNo          Int       @id @default(autoincrement()) @map("wo_no")
+  woCode        String?   @map("wo_code")
+  woDate        DateTime? @map("wo_date")
+  problem       String?
+  target        String?
+  costcenterNo  Int?      @map("costcenter_no")
+  maintDeptNo   Int?      @map("maint_dept_no")
+  deptNo        Int?      @map("dept_no")
+  requestDeptNo Int?      @map("request_dept_no")
+  eqNo          Int?      @map("eq_no")
+  puNo          Int?      @map("pu_no")
+  pmNo          Int?      @map("pm_no")
+  vendorNo      Int?      @map("vendor_no")
+  woTypeNo      Int?      @map("wo_type_no")
+  woSubTypeNo   Int?      @map("wo_subtype_no")
+  priorityNo    Int?      @map("priority_no")
+  woStatusNo    Int?      @map("status_no")
+  damageNo      Int?      @map("wo_damage_no")
+  contrNo       Int?      @map("contr_no")
+  note          String?
+  wfStep        Int?      @map("wf_step")
+  actionBy      Int?      @map("action_by")
+  assign        Int?      @map("assign")
+  dtStartD      DateTime? @map("dt_start_d")
+  siteNo        Int?      @map("site_no")
+  companyNo     Int?      @map("company_no")
+
+  workByNo        Int?      @map("work_by_no")
+  hisDate         DateTime? @map("his_date")
+  flagHis         Boolean?  @map("flag_his")
+  eqTypeCompNo    Int?      @map("eq_type_comp_no")
+  workDuration    Int?      @map("work_duration")
+  repairBy        Int?      @map("repair_by")
+  budgetNo        Int?      @map("budget_no")
+  pjNo            Int?      @map("pj_no")
+  esrNo           Int?      @map("esr_no")
+  psrNo           Int?      @map("psr_no")
+  wfStatusCode    String?   @map("wf_status_code")
+  woWaitNo        Int?      @map("wo_wait_no")
+  woProblemLinkNo Int?      @map("wo_problem_link_no")
+  woCauseNo       Int?      @map("wo_cause_no")
+  woActionNo      Int?      @map("wo_action_no")
+  woPlan          String?   @map("wo_plan")
+  woCause         String?   @map("wo_cause")
+  woAction        String?   @map("wo_action")
+  eqSerialNo      String?   @map("eq_serial_no")
+  assignType      String?   @map("assign_type")
+  assignRemark    String?   @map("assign_remark")
+  pmDueD          DateTime? @map("pm_due_d")
+  meterNo         Int?      @map("meter_no")
+  meterDue        Float?    @map("meter_due")
+  meterDone       Float?    @map("meter_done")
+  woTrType        String?   @map("wo_tr_type")
+  waitTo          Int?      @map("wait_to")
+  flagEq          Boolean?  @map("flag_eq")
+  text1           String?   @map("text1")
+  text2           String?   @map("text2")
+  text3           String?   @map("text3")
+  number1         Float?    @map("number1")
+  number2         Float?    @map("number2")
+  date1           String?   @map("date1")
+  date2           String?   @map("date2")
+  logic1          String?   @map("logic1")
+  logic2          String?   @map("logic2")
+  hierarchyNo     String?   @map("hierarchy_no")
+  childMax        String?   @map("child_max")
+  currLevel       Int?      @map("curr_level")
+  acceptDate      DateTime? @map("accept_date")
+  acceptUser      Int?      @map("accept_user")
+  completeDate    DateTime? @map("complete_date")
+  completeUser    Int?      @map("complete_user")
+  cancelDate      DateTime? @map("cancel_date")
+  cancelUser      Int?      @map("cancel_user")
+  cancelNote      String?   @map("cancel_note")
+  printFlag       Boolean?  @map("print_flag")
+  moveBy          Int?      @map("move_by")
+  isActive        Boolean?  @default(true) @map("is_active")
+  completeNot     String?   @map("complete_not")
+  acceptNote      String?   @map("accept_note")
+  hisNote         String?   @map("his_note")
+  flagApproveM    Boolean?  @map("flag_approve_m")
+  htoWork         String?   @map("hot_work")
+  workAHeigth     String?   @map("work_a_height")
+  lockOutTagOut   String?   @map("lock_out_tag_out")
+  flagPu          Boolean?  @map("flag_pu")
+  recogRate       Float?    @map("recog_rate")
+  positiveRate    Float?    @map("positive_rate")
+  activeRate      Float?    @map("active_rate")
+  flagWaitStatus  Boolean?  @map("flag_wait_status")
+  flagApproveResc Boolean?  @map("flag_approve_resc")
+  flagApprove     Boolean?  @map("flag_approve")
+  flagNOtApprove  Boolean?  @map("flag_not_approve")
+  img             String?   @map("img")
+  waitForShutDown String?   @map("wait_for_shut_down")
+  waitFOrMaterial String?   @map("wait_for_material")
+  waitForOther    String?   @map("wait_for_other")
+  waitApproveBy   Int?      @map("wait_approve_by")
+  remark          String?   @map("remark")
+  woTWQMSNo       Int?      @map("wo_twqms_no")
+  person          String?   @map("person")
+  eqTypeComp      String?   @map("eq_type_comp")
+  pmAuthorize     String?   @map("pm_authorize")
+  flowType        String?   @map("flow_type")
+  stage           Int?      @map("stage")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  materials       WoMaterialActual[]
+  histories       WoHistory[]
+  resources       WoResource[]
+  workOrderStatus WoStatus?          @relation(fields: [woStatusNo], references: [woStatusNo])
+  workOrderType   WoType?            @relation(fields: [woTypeNo], references: [woTypeNo])
+  scheduling      WoScheduling?
+
+  @@map("wo")
+}
+
+model WoAttach {
+  woAttachNo  Int       @id @default(autoincrement()) @map("wo_attach_no")
+  woNo        Int       @map("wo_no")
+  fileType    String?   @map("file_type")
+  docName     String    @map("doc_name")
+  extension   String?
+  url         String
+  size        Int?
+  attachType  String    @map("attach_type")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_attach")
+}
+
+model WoFailure {
+  woFailureNo       Int     @id @default(autoincrement()) @map("woFailureNo")
+  woNo              Int     @unique @map("wo_no")
+  failureModeNo     Int?    @map("failure_mode_no")
+  failureCauseNo    Int?    @map("failure_cause_no")
+  failureActionNo   Int?    @map("failure_action_no")
+  failureEffectNo   Int?    @map("failure_effect_no")
+  eqTypeCompNo      Int?    @map("eq_type_comp_no")
+  component         String?
+  effectDesc        String? @map("effect_desc")
+  causeDesc         String? @map("cause_desc")
+  actionDesc        String? @map("action_desc")
+  otherProblem      String? @map("other_problem")
+  otherCause        String? @map("other_cause")
+  otherAction       String? @map("other_action")
+  otherActionResult String? @map("other_action_result")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_failure")
+}
+
+model WoHistory {
+  woHisNo     Int      @id @default(autoincrement()) @map("wo_his_no")
+  woNo        Int      @map("wo_no")
+  timestamp   DateTime
+  type        String
+  actionBy    Int      @map("action_by")
+  detail      String?
+  remark      String?
+  approveCode String?  @map("approve_code")
+  stage       Int?     @map("stage")
+  actionName  String?  @map("action_name")
+  actionValue Boolean? @map("action_value")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  wo Wo @relation(fields: [woNo], references: [woNo])
+
+  @@map("wo_history")
+}
+
+model FlowRoutingWo {
+  woFRoutingNo    Int     @id @default(autoincrement()) @map("wof_routing_no")
+  wfStepApproveNo Int     @map("wf_step_approve_no")
+  stepOrder       Int?    @map("step_order")
+  stepType        String? @map("step_type")
+  stepDesc        String? @map("step_desc")
+  statusCode      String? @map("status_code")
+
+  @@map("flow_routing_wo") // table name in snake_case
+}
+
+model WoManhrsActual {
+  woManhrsNo Int     @id @default(autoincrement()) @map("wo_manhrs_no")
+  woNo       Int     @map("wo_no")
+  personNo   Int?    @map("person_no")
+  craftNo    Int?    @map("craft_no")
+  taskNo     Int?    @map("task_no")
+  hours      Float?
+  unitCost   Float?  @map("unit_cost")
+  amount     Float?
+  unit       String?
+  qtyHours   Float?  @map("qty_hours")
+  expNo      Int?    @map("exp_no")
+  remark     String?
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_manhrs_actual")
+}
+
+model WoManhrsPlan {
+  woManhrsNo Int     @id @default(autoincrement()) @map("wo_manhrs_no")
+  woNo       Int     @map("wo_no")
+  personNo   Int?    @map("person_no")
+  craftNo    Int?    @map("craft_no")
+  taskNo     Int?    @map("task_no")
+  hours      Float?
+  unitCost   Float?  @map("unit_cost")
+  amount     Float?
+  unit       String?
+  qtyHours   Float?  @map("qty_hours")
+  expNo      Int?    @map("exp_no")
+  remark     String?
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_manhrs_plan")
+}
+
+model WoMaterialActual {
+  woMaterialNo Int     @id @default(autoincrement()) @map("wo_material_no")
+  woNo         Int     @map("wo_no")
+  taskNo       Int?    @map("task_no")
+  partNo       Int?    @map("part_no")
+  ivUnitNo     Int?    @map("iv_unit_no")
+  unitCost     Float?  @map("unit_cost")
+  amount       Float?
+  qty          Float?
+  storeNo      Int?    @map("store_no")
+  expNo        Int?    @map("exp_no")
+  remark       String?
+  trdNo        Int?    @map("trd_no")
+  trhNo        Int?    @map("trh_no")
+  otherCode    String? @map("other_code")
+  otherName    String? @map("other_name")
+  partType     String? @map("part_type")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  wo Wo @relation(fields: [woNo], references: [woNo])
+
+  @@map("wo_material_actual")
+}
+
+model WoMaterialPlan {
+  woMaterialNo Int     @id @default(autoincrement()) @map("wo_material_no")
+  taskNo       Int?    @map("task_no")
+  woNo         Int     @map("wo_no")
+  partNo       Int?    @map("part_no")
+  ivUnitNo     Int?    @map("iv_unit_no")
+  unitCost     Float?  @map("unit_cost")
+  amount       Float?
+  qty          Float?
+  storeNo      Int?    @map("store_no")
+  expNo        Int?    @map("exp_no")
+  remark       String?
+  trdNo        Int?    @map("trd_no")
+  trhNo        Int?    @map("trh_no")
+  otherCode    String? @map("other_code")
+  otherName    String? @map("other_name")
+  partType     String? @map("part_type")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_material_plan")
+}
+
+model WoResource {
+  woRescNo         Int       @id @default(autoincrement()) @map("wo_resc_no")
+  woNo             Int       @map("wo_no")
+  opNo             Int?      @map("op_no")
+  taskNo           Int?      @map("task_no")
+  toolNo           Int?      @map("tool_no")
+  craftNo          Int?      @map("craft_no")
+  personNo         Int?      @map("person_no")
+  storeNo          Int?      @map("store_no")
+  partNo           Int?      @map("part_no")
+  partTypeCode     String?   @map("part_type_code")
+  otherCode        String?   @map("other_code")
+  name             String?   @map("name")
+  rescType         String?   @map("resc_type")
+  rescSubType      String?   @map("resc_sub_type")
+  unit             String?   @map("unit")
+  unitCost         Float?    @map("unit_cost")
+  qty              Float?    @map("qty")
+  hours            Float?    @map("hours")
+  qtyHours         Float?    @map("qty_hours")
+  expNo            Int?      @map("exp_no")
+  remark           String?   @map("remark")
+  directedPurchase Boolean?  @map("directed_purchase")
+  amount           Float?    @map("amount")
+  createdDate      DateTime? @default(now()) @map("created_date")
+  createdBy        Int?      @map("created_by")
+  updatedDate      DateTime? @updatedAt @map("updated_date")
+  updatedBy        Int?      @map("updated_by")
+  deletedDate      DateTime? @map("deleted_date")
+  deletedBy        Int?      @map("deleted_by")
+
+  wo Wo @relation(fields: [woNo], references: [woNo])
+
+  @@map("wo_resource")
+}
+
+model WoOutsourceActual {
+  woOutsourceNo Int       @id @default(autoincrement()) @map("wo_outsource_no")
+  taskNo        Int?      @map("task_no")
+  woNo          Int       @map("wo_no")
+  orderCode     String?   @map("order_code")
+  name          String?
+  qty           Int?
+  amount        Float?
+  unit          String?
+  unitCost      Float?    @map("unit_cost")
+  expNo         Int?      @map("exp_no")
+  trDate        DateTime? @map("tr_date")
+  remark        String?
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_outsource_actual")
+}
+
+model WoOutsourcePlan {
+  woOutsourceNo Int       @id @default(autoincrement()) @map("wo_outsource_no")
+  taskNo        Int?      @map("task_no")
+  woNo          Int       @map("wo_no")
+  orderCode     String?   @map("order_code")
+  name          String?
+  qty           Int?
+  amount        Float?
+  unit          String?
+  unitCost      Float?    @map("unit_cost")
+  expNo         Int?      @map("exp_no")
+  trDate        DateTime? @map("tr_date")
+  remark        String?
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_outsource_plan")
+}
+
+model WoReview {
+  woReviewNo Int     @id @default(autoincrement()) @map("wo_review_no")
+  woNo       Int     @map("wo_no")
+  quality    Int?
+  service    Int?
+  speed      Int?
+  overAll    Int?    @map("over_all")
+  comment    String?
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_review")
+}
+
+model WoScheduling {
+  woScheduleNo Int       @default(autoincrement()) @map("woScheduleNo")
+  woNo         Int       @id @map("wo_no")
+  schStart     DateTime? @map("sch_start")
+  schFinish    DateTime? @map("sch_finish")
+  schDuration  Float?    @map("sch_duration")
+  actStart     DateTime? @map("act_start")
+  actFinish    DateTime? @map("act_finish")
+  actDuration  Float?    @map("act_duration")
+  dtStat       DateTime? @map("dt_stat")
+  dtFinish     DateTime? @map("dt_finish")
+  dtDuration   Float?    @map("dt_duration")
+  workDuration Float?    @map("work_duration")
+  remark       String?
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  wo Wo @relation(fields: [woNo], references: [woNo])
+
+  @@map("wo_scheduling")
+}
+
+model WoTask {
+  taskNo          Int       @id @default(autoincrement()) @map("task_no")
+  woNo            Int       @map("wo_no")
+  taskName        String?   @map("task_name")
+  taskOrder       Int?      @map("task_order")
+  taskDone        Boolean?  @map("task_done")
+  taskProcedure   String?   @map("task_procedure")
+  taskDate        DateTime? @map("task_date")
+  taskDuration    Float?    @map("task_duration")
+  actDuration     Float?    @map("act_duration")
+  actDate         DateTime? @map("act_date")
+  finishDate      DateTime? @map("finish_date")
+  assetNo         Int?      @map("asset_no")
+  puNo            Int?      @map("pu_no")
+  woSubtypeNo     Int?      @map("wo_subtype_no")
+  component       String?
+  actionNo        Int?      @map("action_no")
+  failuremodeNo   Int?      @map("failuremode_no")
+  causeNo         Int?      @map("cause_no")
+  symptomNo       Int?      @map("symptom_no")
+  rcm             String?
+  abnormal        Boolean?
+  partNo          Int?      @map("part_no")
+  serialNo        String?   @map("serial_no")
+  woCause         String?   @map("wo_cause")
+  remark          String?
+  eqNo            Int?      @map("eq_no")
+  isActive        Boolean   @default(true) @map("is_active")
+  valueType       String?   @map("value_type") // TEXT, CHECKBOX, NUMBER, CHOICE
+  value           String?   @map("value")
+  max             Float?    @map("max")
+  min             Float?    @map("min")
+  isValueRequired Boolean   @default(false) @map("is_value_required")
+  isPhotoRequired Boolean   @default(false) @map("is_photo_required")
+  isExecution     Boolean   @default(false) @map("is_execution")
+  woTaskAttachNo  Int?      @map("wo_task_attach_no")
+  isPass          Boolean?  @map("is_pass") // for checkbox
+  description     String?   @map("description")
+  choicesOption   Json?     @map("choices_option") // สำหรับ choice
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_task")
+}
+
+model WoTaskActual {
+  taskNo        Int       @id @default(autoincrement()) @map("task_no")
+  woNo          Int       @map("wo_no")
+  taskName      String?   @map("task_name")
+  taskOrder     Int?      @map("task_order")
+  taskDone      Boolean?  @map("task_done")
+  taskProcedure String?   @map("task_procedure")
+  taskDate      DateTime? @map("task_date")
+  taskDuration  Int?      @map("task_duration")
+  actDuration   Int?      @map("act_duration")
+  actDate       DateTime? @map("act_date")
+  finishDate    DateTime? @map("finish_date")
+  assetNo       Int?      @map("asset_no")
+  puNo          Int?      @map("pu_no")
+  woSubtypeNo   Int?      @map("wo_subtype_no")
+  component     String?
+  actionNo      Int?      @map("action_no")
+  failuremodeNo Int?      @map("failuremode_no")
+  causeNo       Int?      @map("cause_no")
+  symptomNo     Int?      @map("symptom_no")
+  rcm           String?
+  abnormal      Boolean?
+  partNo        Int?      @map("part_no")
+  serialNo      String?   @map("serial_no")
+  woCause       String?   @map("wo_cause")
+  remark        String?
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_task_actual")
+}
+
+model WoTaskPlan {
+  taskNo        Int       @id @default(autoincrement()) @map("task_no")
+  woNo          Int       @map("wo_no")
+  taskName      String?   @map("task_name")
+  taskOrder     Int?      @map("task_order")
+  taskDone      Boolean?  @map("task_done")
+  taskProcedure String?   @map("task_procedure")
+  taskDate      DateTime? @map("task_date")
+  taskDuration  Int?      @map("task_duration")
+  actDuration   Int?      @map("act_duration")
+  actDate       DateTime? @map("act_date")
+  finishDate    DateTime? @map("finish_date")
+  assetNo       Int?      @map("asset_no")
+  puNo          Int?      @map("pu_no")
+  woSubtypeNo   Int?      @map("wo_subtype_no")
+  component     String?
+  actionNo      Int?      @map("action_no")
+  failuremodeNo Int?      @map("failuremode_no")
+  causeNo       Int?      @map("cause_no")
+  symptomNo     Int?      @map("symptom_no")
+  rcm           String?
+  abnormal      Boolean?
+  partNo        Int?      @map("part_no")
+  serialNo      String?   @map("serial_no")
+  woCause       String?   @map("wo_cause")
+  remark        String?
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_task_plan")
+}
+
+model DocCode {
+  docNo         Int       @id @default(autoincrement()) @map("doc_no")
+  docName       String    @map("doc_name")
+  moduleName    String?   @map("module_name")
+  docType       String?   @map("doc_type")
+  useMonth      Boolean?  @map("use_month")
+  useYear       Boolean?  @map("use_year")
+  useDay        Boolean?  @map("use_day")
+  useDept       Boolean?  @map("use_dept")
+  useSite       Boolean?  @map("use_site")
+  useRunning    Boolean?  @map("use_running")
+  prefix        String    @map("prefix")
+  format        String    @map("format")
+  year          Int?      @map("year")
+  month         Int?      @map("month")
+  lastRun       Int?      @map("last_run")
+  ordinalNumber Int?      @map("ordinal_number")
+  separetChar   String?   @map("separet_char")
+  resetCycle    Int?      @map("reset_cycle")
+  siteNo        Int       @map("site_no")
+  deptNo        Int?      @map("dept_no")
+  resetDate     DateTime? @map("reset_date")
+  isLock        Boolean   @default(false) @map("is_lock")
+  companyNo     Int       @map("company_no")
+
+  @@unique([docType, siteNo, companyNo])
+  @@map("doc_code")
+}
+
+model DeptTree {
+  deptNo Int   @id @map("dept_no")
+  tree   Int[] @map("dept_tree")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("dept_tree")
+}
+
+model WoPriority {
+  woPriorityNo   Int     @id @default(autoincrement()) @map("wo_priority_no")
+  woPriorityCode String? @map("wo_priority_code")
+  woPriorityName String? @map("wo_priority_name")
+  companyNo      Int?    @map("company_no")
+  siteNo         Int?    @map("site_no")
+  isActive       Boolean @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_priority")
+}
+
+model WoStatus {
+  woStatusNo   Int     @id @default(autoincrement()) @map("wo_status_no")
+  woStatusCode String? @map("wo_status_code")
+  woStatusName String? @map("wo_status_name")
+  companyNo    Int?    @map("company_no")
+  siteNo       Int?    @map("site_no")
+  isActive     Boolean @default(true) @map("is_active")
+
+  createdDate    DateTime? @default(now()) @map("created_date")
+  createdBy      Int?      @map("created_by")
+  updatedDate    DateTime? @updatedAt @map("updated_date")
+  updatedBy      Int?      @map("updated_by")
+  deletedDate    DateTime? @map("deleted_date")
+  deletedBy      Int?      @map("deleted_by")
+  woStatusNameEn String?   @map("wo_status_name_en")
+
+  woList Wo[]
+
+  @@map("wo_status")
+}
+
+model WoSubtype {
+  woSubTypeNo   Int     @id @default(autoincrement()) @map("wo_subtype_no")
+  woSubTypeCode String? @map("wo_subtype_code")
+  woSubTypeName String? @map("wo_subtype_name")
+  woTypeNo      Int?    @map("wo_type_no")
+  companyNo     Int?    @map("company_no")
+  siteNo        Int?    @map("site_no")
+  isActive      Boolean @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  sjs Sj[]
+
+  @@map("wo_subtype")
+}
+
+model WoType {
+  woTypeNo     Int     @id @default(autoincrement()) @map("wo_type_no")
+  woTypeCode   String? @map("wo_type_code")
+  woTypeName   String? @map("wo_type_name")
+  woTypeParent Int?    @map("wo_type_parent")
+  group        Int?    @map("group")
+  companyNo    Int?    @map("company_no")
+  siteNo       Int?    @map("site_no")
+  isActive     Boolean @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  sjs Sj[]
+  wos Wo[]
+
+  @@map("wo_type")
+}
+
+model WoTypegroup {
+  woTypegroupNo   Int     @id @default(autoincrement()) @map("wo_typegroup_no")
+  woTypegroupCode String? @map("wo_typegroup_code")
+  woTypegroupName String? @map("wo_typegroup_name")
+  companyNo       Int?    @map("company_no")
+  siteNo          Int?    @map("site_no")
+  isActive        Boolean @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_typegroup")
+}
+
+model WoProblem {
+  woProblemNo   Int      @id @default(autoincrement()) @map("wo_problem_no")
+  woProblemCode String?  @map("wo_problem_code") @db.VarChar(10)
+  woProblemName String?  @map("wo_problem_name") @db.VarChar(250)
+  eqTypeNo      Int?     @map("eq_type_no")
+  isActive      Boolean  @default(true) @map("is_active")
+  siteNo        Int?     @map("site_no")
+  companyNo     Int?     @map("company_no")
+  isOther       Boolean? @map("is_other")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("wo_problem")
+}
+
+model Sj {
+  sjNo            Int       @id @default(autoincrement()) @map("sj_no")
+  sjCode          String?   @map("sj_code")
+  sjName          String?   @map("sj_name")
+  eqTypeNo        Int?      @map("eq_type_no")
+  assign          Int?      @map("assign")
+  woTypeNo        Int?      @map("wo_type_no")
+  woSubtypeNo     Int?      @map("wo_subtype_no")
+  deptNo          Int?      @map("dept_no")
+  jobPlan         String?   @map("job_plan")
+  duration        Float?    @map("duration")
+  note            String?   @map("note")
+  failureModeNo   Int?      @map("failure_mode_no")
+  failureCauseNo  Int?      @map("failure_cause_no")
+  failureActionNo Int?      @map("failure_action_no")
+  failureEffectNo Int?      @map("failure_effect_no")
+  component       Int?      @map("component")
+  effectDesc      String?   @map("effect_desc")
+  causeDesc       String?   @map("cause_desc")
+  actionDesc      String?   @map("action_desc")
+  isActive        Boolean   @default(true) @map("is_active")
+  createUser      Int?      @map("create_user")
+  updateUser      Int?      @map("update_user")
+  siteNo          Int?      @map("site_no")
+  companyNo       Int?      @map("company_no")
+  deleteUser      Int?      @map("delete_user")
+  createdDate     DateTime  @default(now()) @map("created_date")
+  updatedDate     DateTime  @updatedAt @map("updated_date")
+  deletedDate     DateTime? @map("deleted_date")
+
+  company       Company?       @relation("sj_company", fields: [companyNo], references: [companyNo])
+  site          Site?          @relation("sj_site", fields: [siteNo], references: [siteNo])
+  eqType        EqType?        @relation(fields: [eqTypeNo], references: [eqTypeNo])
+  woType        WoType?        @relation(fields: [woTypeNo], references: [woTypeNo])
+  woSubtype     WoSubtype?     @relation(fields: [woSubtypeNo], references: [woSubTypeNo])
+  dept          Dept?          @relation(fields: [deptNo], references: [deptNo])
+  failureMode   FailureMode?   @relation(fields: [failureModeNo], references: [failureModeNo])
+  failureCause  FailureCause?  @relation(fields: [failureCauseNo], references: [failureCauseNo])
+  failureAction FailureAction? @relation(fields: [failureActionNo], references: [failureActionNo])
+  failureEffect FailureEffect? @relation(fields: [failureEffectNo], references: [failureEffectNo])
+
+  @@map("sj")
+}
+
+model SjManhrs {
+  sjManhrsNo Int     @id @default(autoincrement()) @map("sj_manhrs_no")
+  sjNo       Int?    @map("sj_no")
+  personNo   Int?    @map("person_no")
+  craftNo    Int?    @map("craft_no")
+  taskNo     Int?    @map("task_no")
+  hours      Float?  @map("hours")
+  unitCost   Float?  @map("unit_cost")
+  amount     Float?  @map("amount")
+  unit       String? @map("unit")
+  qty        Float?  @map("qty")
+  qtyHours   Float?  @map("qty_hours")
+  expNo      Int?    @map("exp_no")
+  remark     String? @map("remark")
+  isActive   Boolean @default(true) @map("is_active")
+  siteNo     Int?    @map("site_no")
+  companyNo  Int?    @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("sj_manhrs")
+}
+
+model SjMaterial {
+  sjMaterialNo Int     @id @default(autoincrement()) @map("sj_material_no")
+  sjNo         Int?    @map("sj_no")
+  taskNo       Int?    @map("task_no")
+  partNo       Int?    @map("part_no")
+  unit         String? @map("unit")
+  unitCost     Float?  @map("unit_cost")
+  amount       Float?  @map("amount")
+  qty          Float?  @map("qty")
+  storeNo      Int?    @map("store_no")
+  expNo        Int?    @map("exp_no")
+  remark       String? @map("remark")
+  isActive     Boolean @default(true) @map("is_active")
+  siteNo       Int?    @map("site_no")
+  companyNo    Int?    @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("sj_material")
+}
+
+model SjTask {
+  taskNo          Int      @id @default(autoincrement()) @map("task_no")
+  sjNo            Int?     @map("sj_no")
+  itemNo          Int?     @map("item_no")
+  taskName        String?  @map("task_name")
+  puNo            Int?     @map("pu_no")
+  eqNo            Int?     @map("eq_no")
+  failureModeNo   Int?     @map("failure_mode_no")
+  failureActionNo Int?     @map("failure_action_no")
+  component       String?  @map("component")
+  woSubTypeNo     Int?     @map("wo_subtype_no")
+  standard        String?  @map("standard")
+  taskProcedure   String?  @map("task_procedure")
+  taskDuration    Float?   @map("task_duration")
+  rcm             Boolean? @map("rcm")
+  abnormal        Boolean? @map("abnormal")
+  remark          String?  @map("remark")
+  isActive        Boolean  @default(true) @map("is_active")
+  siteNo          Int?     @map("site_no")
+  companyNo       Int?     @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("sj_task")
+}
+
+model Company {
+  companyNo   Int     @id @default(autoincrement()) @map("company_no")
+  companyCode String? @map("company_code") @db.VarChar(10)
+  companyName String? @map("company_name") @db.VarChar(255)
+
+  sj Sj[] @relation("sj_company")
+
+  @@map("company")
+}
+
+model Site {
+  siteNo   Int     @id @default(autoincrement()) @map("site_no")
+  siteCode String? @map("site_code") @db.VarChar(10)
+  siteName String? @map("site_name") @db.VarChar(50)
+
+  sj Sj[] @relation("sj_site")
+
+  @@map("site")
+}
+
+model EqType {
+  eqTypeNo   Int     @id @default(autoincrement()) @map("eq_type_no")
+  eqTypeCode String? @map("eq_type_code")
+  eqTypeName String? @map("eq_type_name")
+
+  sjs Sj[]
+
+  @@map("eq_type")
+}
+
+model FailureMode {
+  failureModeNo   Int     @id @default(autoincrement()) @map("failure_mode_no")
+  failureModeCode String? @map("failure_mode_code")
+  failureModeName String? @map("failure_mode_name")
+
+  sjs Sj[]
+
+  @@map("failure_mode")
+}
+
+model FailureAction {
+  failureActionNo   Int     @id @default(autoincrement()) @map("failure_action_no")
+  failureActionCode String? @map("failure_action_code") @db.VarChar(10)
+  failureActionName String? @map("failure_action_name") @db.VarChar(150)
+
+  sjs Sj[]
+
+  @@map("failure_actions")
+}
+
+model FailureCause {
+  failureModeNo    Int     @default(1) @map("failure_mode_no")
+  failureCauseNo   Int     @id @default(autoincrement()) @map("failure_cause_no")
+  failureCauseCode String? @map("failure_cause_code") @db.VarChar(100)
+  failureCauseName String? @map("failure_cause_name") @db.VarChar(200)
+
+  sjs Sj[]
+
+  @@map("failure_causes")
+}
+
+model FailureEffect {
+  failureEffectNo   Int     @id @default(autoincrement()) @map("failure_effect_no")
+  failureEffectCode String? @map("failure_effect_code") @db.VarChar(50)
+  failureEffectName String? @map("failure_effect_name") @db.VarChar(200)
+
+  sjs Sj[]
+
+  @@map("failure_effect")
+}
+
+model Dept {
+  deptNo   Int     @id @default(autoincrement()) @map("dept_no")
+  deptCode String? @map("dept_code") @db.VarChar(10)
+  deptName String? @map("dept_name") @db.VarChar(50)
+
+  sjs Sj[]
+
+  @@map("dept")
+}
+
+// ==================== Workflow Config ====================
+
+model Flow {
+  flowNo      Int      @id @default(autoincrement()) @map("flow_no")
+  flowName    String?  @map("flow_name") @db.VarChar(100)
+  flowCode    String?  @map("flow_code") @db.VarChar(50)
+  module      String?  @db.VarChar(50)
+  regulate    String?  @db.VarChar(50)
+  regulateVal String?  @map("regulate_val") @db.VarChar(50)
+  site        Int?
+  company     Int?
+  isActive    Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+
+  stages Stage[]
+
+  @@map("flow")
+}
+
+model Stage {
+  stageNo   Int     @id @default(autoincrement()) @map("stage_no")
+  stageName String? @map("stage_name") @db.VarChar(100)
+  desc      String? @db.VarChar(255)
+  stage     Int?    @map("stage")
+  flowNo    Int?    @map("flow_fk")
+
+  flow       Flow?            @relation(fields: [flowNo], references: [flowNo])
+  actions    ActionConfig[]
+  dispatches DispatchConfig[]
+
+  @@map("stage")
+}
+
+model ActionConfig {
+  actionConfigNo Int      @id @default(autoincrement()) @map("action_config_no")
+  stageNo        Int?     @map("stage_fk")
+  name           String?  @db.VarChar(50)
+  label          String?  @db.VarChar(100)
+  desc           String?  @db.VarChar(255)
+  actionType     String?  @map("action_type") @db.VarChar(50)
+  seq            Int?
+  val            Boolean? @default(true)
+  statusCode     String?  @map("status_code") @db.VarChar(20)
+  nextStepNo     Int?     @map("next_step_no")
+
+  stage Stage? @relation(fields: [stageNo], references: [stageNo])
+
+  @@map("actions_config")
+}
+
+model DispatchConfig {
+  dispatchConfigNo Int     @id @default(autoincrement()) @map("dispatch_config_no")
+  stageNo          Int?    @map("stage_fk")
+  name             String? @db.VarChar(50)
+  actionType       String? @map("action_type") @db.VarChar(50)
+  nextStage        Int?    @map("next_stage")
+  statusCode       String? @map("status_code") @db.VarChar(20)
+
+  stage Stage? @relation(fields: [stageNo], references: [stageNo])
+
+  @@map("dispatch_config")
+}
+
+model ReadWoDetail {
+  woNo             Int       @id @map("wo_no")
+  siteNo           Int       @map("site_no")
+  companyNo        Int       @map("company_no")
+  woCode           String?   @map("wo_code") @db.VarChar(20)
+  woDate           DateTime? @map("wo_date")
+  dtStartDate      DateTime? @map("dt_start_date")
+  dtFinishDate     DateTime? @map("dt_finish_date")
+  dtDuration       Int?      @map("dt_duration")
+  schedStartDate   DateTime? @map("sched_start_date")
+  schedFinishDate  DateTime? @map("sched_finish_date")
+  schedDuration    Int?      @map("sched_duration")
+  actualStartDate  DateTime? @map("actual_start_date")
+  actualFinishDate DateTime? @map("actual_finish_date")
+  actualDuration   Int?      @map("actual_duration")
+  requestedBy      String?   @map("requested_by") @db.VarChar(255)
+  problem          String?   @map("problem") @db.Text
+  woStatusNo       Int?      @map("wo_status_no")
+  woStatusCode     String?   @map("wo_status_code") @db.VarChar(20)
+  woStatusName     String?   @map("wo_status_name") @db.VarChar(255)
+  woTypeNo         Int?      @map("wo_type_no")
+  woTypeCode       String?   @map("wo_type_code") @db.VarChar(20)
+  woTypeName       String?   @map("wo_type_name") @db.VarChar(255)
+  woPriorityNo     Int?      @map("wo_priority_no")
+  woPriorityCode   String?   @map("wo_priority_code") @db.VarChar(20)
+  woPriorityName   String?   @map("wo_priority_name") @db.VarChar(255)
+  puNo             Int?      @map("pu_no")
+  puCode           String?   @map("pu_code") @db.VarChar(50)
+  puName           String?   @map("pu_name") @db.VarChar(255)
+  eqNo             Int?      @map("eq_no")
+  eqCode           String?   @map("eq_code") @db.VarChar(50)
+  eqName           String?   @map("eq_name") @db.VarChar(255)
+  costCenterNo     Int?      @map("cost_center_no")
+  costCenterCode   String?   @map("cost_center_code") @db.VarChar(50)
+  costCenterName   String?   @map("cost_center_name") @db.VarChar(255)
+  reqDeptNo        Int?      @map("req_dept_no")
+  reqDeptCode      String?   @map("req_dept_code") @db.VarChar(50)
+  reqDeptName      String?   @map("req_dept_name") @db.VarChar(255)
+  maintDeptNo      Int?      @map("maint_dept_no")
+  maintDeptCode    String?   @map("maint_dept_code") @db.VarChar(50)
+  maintDeptName    String?   @map("maint_dept_name") @db.VarChar(255)
+  workBy           Int?      @map("work_by")
+  workByCode       String?   @map("work_by_code") @db.VarChar(50)
+  workByName       String?   @map("work_by_name") @db.VarChar(255)
+  actionBy         Int?      @map("action_by")
+  actionByCode     String?   @map("action_by_code") @db.VarChar(50)
+  actionByName     String?   @map("action_by_name") @db.VarChar(255)
+
+  @@map("read_wo_detail")
+}
+
+model ReadWoDetailTask {
+  taskNo        Int      @id @map("task_no")
+  woNo          Int      @map("wo_no")
+  taskName      String?  @map("task_name") @db.Text
+  taskOrder     Int?     @map("task_order")
+  eqNo          Int?     @map("eq_no")
+  eqCode        String?  @map("eq_code") @db.VarChar(50)
+  eqName        String?  @map("eq_name") @db.VarChar(255)
+  component     String?  @map("component") @db.VarChar(255)
+  taskProcedure String?  @map("task_procedure") @db.Text
+  isFinish      Boolean? @map("is_finish")
+
+  @@index([woNo])
+  @@map("read_wo_detail_task")
+}
+
+model ReadWoDetailResource {
+  woRescNo Int       @id @map("wo_resc_no")
+  woNo     Int       @map("wo_no")
+  rescType String?   @map("resc_type") @db.VarChar(3)
+  trDate   DateTime? @map("tr_date")
+  rescCode String?   @map("resc_code") @db.VarChar(50)
+  rescName String?   @map("resc_name") @db.VarChar(255)
+  manhrs   Float?    @map("manhrs")
+  qty      Float?    @map("qty")
+  unitCost Float?    @map("unit_cost")
+  amount   Float?    @map("amount")
+  remark   String?   @map("remark") @db.Text
+
+  @@index([woNo])
+  @@map("read_wo_detail_resource")
+}
+
+// ─── CQRS: Outbox (transactional event publishing) ───
+
+model Outbox {
+  id            String    @id @default(uuid()) @db.Uuid
+  aggregateId   String    @map("aggregate_id") @db.VarChar(50)
+  aggregateType String    @map("aggregate_type") @db.VarChar(50)
+  eventType     String    @map("event_type") @db.VarChar(100)
+  routingKey    String    @map("routing_key") @db.VarChar(100)
+  payload       Json
+  occurredAt    DateTime  @map("occurred_at")
+  status        String    @default("PENDING") @map("status") @db.VarChar(20)
+  publishedAt   DateTime? @map("published_at")
+  retryCount    Int       @default(0) @map("retry_count")
+  nextAttemptAt DateTime? @map("next_attempt_at")
+  lastError     String?   @map("last_error") @db.Text
+
+  @@index([status, nextAttemptAt])
+  @@map("outbox")
+}
+
+model WoApproveTask {
+  taskNo      Int       @id @default(autoincrement()) @map("task_no")
+  woNo        Int?      @map("wo_no")
+  stage       Int?      @map("stage")
+  approver    Int?      @map("approver")
+  approveDate DateTime? @map("approve_date")
+  approveRole String?   @map("approve_role") @db.VarChar(50)
+  statusCode  String?   @map("status_code") @db.VarChar(20)
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+
+  @@map("wo_approve_task")
+}
+
+model WoTaskAttach {
+  woTaskAttachNo Int       @id @default(autoincrement()) @map("wo_task_attach_no")
+  taskNo         Int       @map("task_no")
+  fileType       String?   @map("file_type")
+  docName        String    @map("doc_name")
+  extension      String?
+  url            String
+  size           Int?
+  attachType     String    @map("attach_type")
+  createdDate    DateTime? @default(now()) @map("created_date")
+  createdBy      Int?      @map("created_by")
+  updatedDate    DateTime? @updatedAt @map("updated_date")
+  updatedBy      Int?      @map("updated_by")
+  deletedDate    DateTime? @map("deleted_date")
+  deletedBy      Int?      @map("deleted_by")
+
+  @@map("wo_task_attach")
+}
+

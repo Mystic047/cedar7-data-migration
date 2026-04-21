@@ -1,0 +1,119 @@
+// Generic staging schema — deployed to ALL 12 staging DBs.
+// Holds in-flight rows during extract → transform → validate → load.
+// Keeps JSONB payloads (source-shape AND target-shape) so we don't need
+// to duplicate the 12 target schemas in staging.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ──────────────────────────────────────────────
+
+enum StagingRowStatus {
+  EXTRACTED
+  TRANSFORMED
+  VALIDATED
+  LOADED
+  FAILED
+  SKIPPED
+}
+
+enum StagingBatchStatus {
+  OPEN
+  EXTRACTING
+  EXTRACTED
+  TRANSFORMING
+  TRANSFORMED
+  VALIDATING
+  VALIDATED
+  LOADING
+  LOADED
+  FAILED
+  CLOSED
+}
+
+// ─── Models ─────────────────────────────────────────────
+
+/// One row per (job, entity, batch). Mirror of control-plane migration_batches
+/// but local to this staging DB so transforms can run without cross-DB joins.
+model StagingBatch {
+  id          String             @id @default(uuid())
+  jobId       String             @map("job_id")
+  projectId   String             @map("project_id")
+  entityName  String             @map("entity_name")
+  batchNo     Int                @map("batch_no")
+  status      StagingBatchStatus @default(OPEN)
+  sourceCount Int                @default(0) @map("source_count")
+  loadedCount Int                @default(0) @map("loaded_count")
+  failedCount Int                @default(0) @map("failed_count")
+  startedAt   DateTime?          @map("started_at")
+  finishedAt  DateTime?          @map("finished_at")
+  createdAt   DateTime           @default(now()) @map("created_at")
+
+  rows   StagingRow[]
+  errors StagingError[]
+
+  @@unique([jobId, entityName, batchNo])
+  @@index([projectId, entityName])
+  @@map("staging_batches")
+}
+
+/// One row per source record. Holds raw extract + transformed payload + hash.
+model StagingRow {
+  id                 String           @id @default(uuid())
+  batchId            String           @map("batch_id")
+  entityName         String           @map("entity_name")
+  sourceKey          String           @map("source_key")
+  status             StagingRowStatus @default(EXTRACTED)
+  rawPayload         Json             @map("raw_payload")
+  transformedPayload Json?            @map("transformed_payload")
+  sourceHash         String           @map("source_hash")
+  targetId           String?          @map("target_id")
+  extractedAt        DateTime         @default(now()) @map("extracted_at")
+  transformedAt      DateTime?        @map("transformed_at")
+  validatedAt        DateTime?        @map("validated_at")
+  loadedAt           DateTime?        @map("loaded_at")
+
+  batch StagingBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, sourceKey])
+  @@index([entityName, status])
+  @@index([sourceHash])
+  @@map("staging_rows")
+}
+
+/// Row-level error captured during transform/validate/load.
+model StagingError {
+  id           String   @id @default(uuid())
+  batchId      String   @map("batch_id")
+  sourceKey    String   @map("source_key")
+  phase        String
+  errorCode    String   @map("error_code")
+  errorMessage String   @map("error_message")
+  rawPayload   Json?    @map("raw_payload")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  batch StagingBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@index([batchId, phase])
+  @@map("staging_errors")
+}
+
+/// Watermark for delta sync — latest successfully migrated record per entity.
+model StagingWatermark {
+  id             String    @id @default(uuid())
+  projectId      String    @map("project_id")
+  entityName     String    @map("entity_name")
+  lastValue      String    @map("last_value")
+  lastRunAt      DateTime  @default(now()) @map("last_run_at")
+  incrementField String    @map("increment_field")
+
+  @@unique([projectId, entityName])
+  @@map("staging_watermarks")
+}

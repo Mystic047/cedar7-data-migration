@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+coverage/
+.prisma/
+src/generated/
+prisma-targets/*/generated/
+prisma-staging/generated/

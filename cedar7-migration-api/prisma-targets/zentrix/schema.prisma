@@ -1,0 +1,1011 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated/client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"}
+
+model Eq {
+  eqNo         Int       @id @default(autoincrement()) @map("eq_no")
+  eqCode       String?   @map("eq_code")
+  eqName       String?   @map("eq_name")
+  eqParent     Int?      @map("eq_parent")
+  eqRefCode    String?   @map("eq_ref_code")
+  eqCriticalNo Int?      @map("eq_critical_no")
+  puNo         Int?      @map("pu_no")
+  deptOwnNo    Int?      @map("dept_own")
+  deptMaintNo  Int?      @map("dept_maint")
+  accNo        Int?      @map("acc_no")
+  assetNo      String?   @map("asset_no")
+  eqTypeNo     Int?      @map("eq_type_no")
+  eqGroupNo    Int?      @map("eq_group_no")
+  eqStatusNo   Int?      @map("eq_status_no")
+  eqManufac    String?   @map("eq_manufac")
+  eqModel      String?   @map("eq_model")
+  eqSerialNo   String?   @map("eq_serial_no")
+  siteNo       Int?      @map("site_no")
+  inspNo       Int?      @map("insp_no")
+  companyNo    Int?      @map("company_no")
+  isActive     Boolean?  @default(true) @map("is_active")
+  createdDate  DateTime? @default(now()) @map("created_date")
+  createdBy    Int?      @map("created_by")
+  updatedDate  DateTime? @updatedAt @map("updated_date")
+  updatedBy    Int?      @map("updated_by")
+  deletedDate  DateTime? @map("deleted_date")
+  deletedBy    Int?      @map("deleted_by")
+
+  pu         Pu?         @relation("EqPu", fields: [puNo], references: [puNo])
+  eqType     EqType?     @relation("EqEqType", fields: [eqTypeNo], references: [eqTypeNo])
+  eqCritical EqCritical? @relation("EqEqCritical", fields: [eqCriticalNo], references: [eqCriticalNo])
+  eqStatus   EqStatus?   @relation("EqEqStatus", fields: [eqStatusNo], references: [eqStatusNo])
+  maintDept  Dept?       @relation("EqMaintDept", fields: [deptMaintNo], references: [deptNo])
+  workOrders Wo[]        @relation("EqToWo")
+
+  eqParts             EqPart[]
+  eqInspections        EqInspection[]
+  fmecaFailureCauses   FMECAFailureCause[] @relation("EqToFMECAFailureCause")
+
+  @@map("eq")
+}
+
+model EqExtendInfo {
+  eqNo    Int       @id @default(autoincrement()) @map("eq_no")
+  text1   String?   @map("text1")
+  text2   String?   @map("text2")
+  text3   String?   @map("text3")
+  number1 Float?    @map("number1")
+  number2 Float?    @map("number2")
+  date1   DateTime? @map("date1")
+  date2   DateTime? @map("date2")
+  logic1  Boolean?  @map("logic1")
+  logic2  Boolean?  @map("logic2")
+
+  @@map("eq_extend_info")
+}
+
+model EqTech {
+  eqTechNo    Int       @id @default(autoincrement()) @map("eq_tech_no")
+  eqNo        Int?      @map("eq_no")
+  techNo      Int?      @map("tech_no")
+  techSeq     Int?      @map("tech_seq")
+  valueTech   String?   @map("value_tech")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("eq_tech")
+}
+
+model EqInfo {
+  eqNo    Int     @id @default(autoincrement()) @map("eq_no")
+  mapLat  String? @map("map_lat")
+  mapLong String? @map("map_long")
+  address String? @map("address")
+  img     String? @map("img")
+  desc    String? @map("desc")
+  note    String? @map("note")
+
+  @@map("eq_info")
+}
+
+model EqRam {
+  eqNo             Int  @id @map("eq_no")
+  commercialScore  Int? @map("commercial_score")
+  commercialC      Int? @map("commercial_c")
+  commercialL      Int? @map("commercial_l")
+  safetyScore      Int? @map("safety_score")
+  safetyC          Int? @map("safety_c")
+  safetyL          Int? @map("safety_l")
+  environmentScore Int? @map("environment_score")
+  environmentC     Int? @map("environment_c")
+  environmentL     Int? @map("environment_l")
+  socialScore      Int? @map("social_score")
+  socialC          Int? @map("social_c")
+  socialL          Int? @map("social_l")
+
+  @@map("eq_ram")
+}
+
+model EqPart {
+  eqPartNo     Int       @id @default(autoincrement()) @map("eq_part_no")
+  eqNo         Int?      @map("eq_no")
+  partNo       Int?      @map("part_no")
+  puNo         Int?      @map("pu_no")
+  manufNo      Int?      @map("manuf_no")
+  qtyRecommend Int?      @map("qty_recommend")
+  stockTypeNo  Int?      @map("stock_type_no")
+  userPartCode String?   @map("user_part_code")
+  userPartName String?   @map("user_part_name")
+  ivUnitNo     Int?      @map("iv_unit_no")
+  createdDate  DateTime? @default(now()) @map("created_date")
+  createdBy    Int?      @map("created_by")
+  updatedDate  DateTime? @updatedAt @map("updated_date")
+  updatedBy    Int?      @map("updated_by")
+  deletedDate  DateTime? @map("deleted_date")
+  deletedBy    Int?      @map("deleted_by")
+
+  eq     Eq?     @relation(fields: [eqNo], references: [eqNo])
+  vendor Vendor? @relation(fields: [manufNo], references: [vendorNo])
+
+  @@index([partNo])
+  @@index([manufNo])
+  @@map("eq_part")
+}
+
+model Vendor {
+  vendorNo    Int       @id @default(autoincrement()) @map("vendor_no")
+  vendorCode  String    @map("vendor_code")
+  vendorName  String    @map("vendor_name")
+  address     String?   @map("address")
+  phone       String?   @map("phone")
+  fax         String?   @map("fax")
+  email       String?   @map("email")
+  url         String?   @map("url")
+  flagDel     Boolean   @default(false) @map("flag_del")
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("delete_date")
+
+  companyNo Int? @map("company_no")
+  siteNo    Int? @map("site_no")
+
+  eqParts EqPart[]
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("vendor")
+}
+
+model EqPurchase {
+  eqNo           Int       @id @default(autoincrement()) @map("eq_no")
+  vendorNo       Int?      @map("vendor_no")
+  vendorPersonNo Int?      @map("vendor_person_no")
+  eqPurCost      Float?    @map("eq_pur_cost")
+  eqPurDate      DateTime? @map("eq_pur_date")
+  eqInstCost     Float?    @map("eq_inst_cost")
+  eqInstDate     DateTime? @map("eq_inst_date")
+  eqWarrDate     DateTime? @map("eq_warr_date")
+  eqPurDoc       String?   @map("eq_pur_doc")
+  createdDate    DateTime? @default(now()) @map("created_date")
+  createdBy      Int?      @map("created_by")
+  updatedDate    DateTime? @updatedAt @map("updated_date")
+  updatedBy      Int?      @map("updated_by")
+  deletedDate    DateTime? @map("deleted_date")
+  deletedBy      Int?      @map("deleted_by")
+
+  @@map("eq_purchase")
+}
+
+model EqAttach {
+  eqAttachNo  Int       @id @default(autoincrement()) @map("eq_attach_no")
+  fileType    String?   @map("file_type")
+  docName     String?   @map("doc_name")
+  eqNo        Int?      @map("eq_no")
+  extension   String?   @map("extension")
+  url         String?   @map("url")
+  size        Int?      @map("size")
+  attachType  String?   @map("attach_type")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("eq_attach")
+}
+
+model EqType {
+  eqTypeNo     Int      @id @default(autoincrement()) @map("eq_type_no")
+  eqTypeCode   String?  @map("eq_type_code")
+  eqTypeName   String?  @map("eq_type_name")
+  eqTypeParent Int?     @map("eq_type_parent")
+  vendorNo     Int?     @map("vendor_no")
+  manufPart    String?  @map("manuf_part")
+  eqTypeDoc    String?  @map("eq_type_doc")
+  isActive     Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  description String? @map("description")
+  brand       String? @map("brand")
+  model       String? @map("model")
+  img         String? @map("img")
+
+  equipments Eq[]       @relation("EqEqType")
+  company    Company?   @relation("EqTypeCompany", fields: [companyNo], references: [companyNo])
+  site       Site?      @relation("EqTypeSite", fields: [siteNo], references: [siteNo])
+  parent     EqType?    @relation("EqTypeParent", fields: [eqTypeParent], references: [eqTypeNo])
+  children   EqType[]   @relation("EqTypeParent")
+  inspHeads  InspHead[]
+
+  @@map("eq_type")
+}
+
+model InspHead {
+  inspNo     Int     @id @default(autoincrement()) @map("insp_no")
+  inspCode   String  @map("insp_code") @db.VarChar(15)
+  inspName   String? @map("insp_name") @db.VarChar(60)
+  inspEqType Int?    @map("insp_eq_type")
+  inspDesc   String? @map("insp_desc") @db.VarChar(250)
+  inspRemark String? @map("insp_remark") @db.VarChar(60)
+  isActive   Boolean @default(true) @map("is_active")
+  siteNo     Int?    @map("site_no")
+  companyNo  Int?    @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  eqType        EqType?        @relation(fields: [inspEqType], references: [eqTypeNo])
+  eqInspections EqInspection[]
+
+  @@map("insp_head")
+}
+
+model EqInspection {
+  eqInspNo    Int       @id @default(autoincrement()) @map("eq_insp_no")
+  eqNo        Int?      @map("eq_no")
+  inspNo      Int?      @map("insp_no")
+  isActive    Boolean?  @default(true) @map("is_active")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  eq       Eq?       @relation(fields: [eqNo], references: [eqNo])
+  inspHead InspHead? @relation(fields: [inspNo], references: [inspNo])
+
+  @@map("eq_inspection")
+}
+
+model EqGroup {
+  eqGroupNo     Int      @id @default(autoincrement()) @map("eq_group_no")
+  eqGroupCode   String?  @map("eq_group_code")
+  eqGroupName   String?  @map("eq_group_name")
+  eqGroupParent Int?     @map("eq_group_parent")
+  isActive      Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("eq_group")
+}
+
+model EqStatus {
+  eqStatusNo   Int      @id @default(autoincrement()) @map("eq_status_no")
+  eqStatusCode String?  @map("eq_status_code")
+  eqStatusName String?  @map("eq_status_name")
+  isActive     Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  equipments Eq[] @relation("EqEqStatus")
+
+  @@map("eq_status")
+}
+
+model EqCritical {
+  eqCriticalNo   Int      @id @default(autoincrement()) @map("eq_critical_no")
+  eqCriticalCode String?  @map("eq_critical_code")
+  eqCriticalName String?  @map("eq_critical_name")
+  isActive       Boolean? @default(true) @map("is_active")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  equipments Eq[] @relation("EqEqCritical")
+
+  @@map("eq_critical")
+}
+
+model Pu {
+  puNo         Int       @id @default(autoincrement()) @map("pu_no")
+  puCode       String?   @map("pu_code")
+  puName       String?   @map("pu_name")
+  puParent     Int?      @map("pu_parent")
+  puRefCode    String?   @map("pu_ref_code")
+  ownDeptNo    Int?      @map("own_dept_no")
+  maintDeptNo  Int?      @map("maint_dept_no")
+  costCenterNo Int?      @map("cost_center_no")
+  puTypeNo     Int?      @map("pu_type_no")
+  puGroupNo    Int?      @map("pu_group_no")
+  puStatusNo   Int?      @map("pu_status_no")
+  puCriticalNo Int?      @map("pu_critical_no")
+  puLoctypeNo  Int?      @map("pu_loctype_no")
+  puLocation   String?   @map("pu_location")
+  currentLevel Int?      @map("curr_level")
+  siteNo       Int?      @map("site_no")
+  companyNo    Int?      @map("company_no")
+  isActive     Boolean?  @default(true) @map("is_active")
+  createdDate  DateTime? @default(now()) @map("created_date")
+  createdBy    Int?      @map("created_by")
+  updatedDate  DateTime? @updatedAt @map("updated_date")
+  updatedBy    Int?      @map("updated_by")
+  deletedDate  DateTime? @map("deleted_date")
+  deletedBy    Int?      @map("deleted_by")
+
+  equipments Eq[]        @relation("EqPu")
+  costCenter CostCenter? @relation("PuCostCenter", fields: [costCenterNo], references: [costCenterNo])
+  maintDept  Dept?       @relation("PuMaintDept", fields: [maintDeptNo], references: [deptNo])
+  ownDept    Dept?       @relation("PuOwnDept", fields: [ownDeptNo], references: [deptNo])
+
+  @@map("pu")
+}
+
+model PuExtendInfo {
+  puNo    Int       @id @map("pu_no")
+  text1   String?   @map("text1")
+  text2   String?   @map("text2")
+  text3   String?   @map("text3")
+  number1 Float?    @map("number1")
+  number2 Float?    @map("number2")
+  date1   DateTime? @map("date1")
+  date2   DateTime? @map("date2")
+  logic1  Boolean?  @map("logic1")
+  logic2  Boolean?  @map("logic2")
+
+  @@map("pu_extend_info")
+}
+
+model PuInfo {
+  puNo    Int     @id @map("pu_no")
+  lat     String? @map("lat")
+  long    String? @map("long")
+  address String? @map("address")
+  desc    String? @map("desc")
+  img     String? @map("img")
+  note    String? @map("note")
+
+  @@map("pu_info")
+}
+
+model ImportData {
+  importIdNo   Int      @id @default(autoincrement()) @map("import_id_no")
+  importId     String   @unique @map("import_id")
+  fileName     String?  @map("file_name")
+  type         String   @map("type")
+  totalRecord  Int      @default(0) @map("total_record")
+  passRecord   Int      @default(0) @map("pass_record")
+  progressItem Int      @default(0) @map("progress_item")
+  reviewData   Json?    @map("review_data")
+  errors       Json?    @map("errors")
+  status       String?  @default("pending") @map("status")
+  createdAt    DateTime @default(now()) @map("created_at")
+  createdBy    Int?     @map("created_by")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  updatedBy    Int?     @map("updated_by")
+
+  companyNo Int? @map("company_no")
+  siteNo    Int? @map("site_no")
+
+  tempRows ImportTemp[]
+  jobs     ImportJob[]
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("import_data")
+}
+
+model ImportTemp {
+  importTempNo Int      @id @default(autoincrement()) @map("import_temp_no")
+  importIdNo   Int      @map("import_id_no")
+  rowData      Json?    @map("row_data")
+  invalidField Json?    @map("invalid_field")
+  createdAt    DateTime @default(now()) @map("created_at")
+  createdBy    Int?     @map("created_by")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  updatedBy    Int?     @map("updated_by")
+
+  importData ImportData @relation(fields: [importIdNo], references: [importIdNo], onDelete: Cascade)
+
+  @@index([importIdNo], name: "import_temp_import_id_no_idx")
+  @@map("import_temp")
+}
+
+model ImportJob {
+  jobId        String   @id @default(uuid()) @map("job_id")
+  importIdNo   Int      @map("import_id_no")
+  type         String   @map("type")
+  status       String   @default("queued") @map("status")
+  priority     Int      @default(0) @map("priority")
+  totalRows    Int      @default(0) @map("total_rows")
+  processedRows Int     @default(0) @map("processed_rows")
+  successRows  Int      @default(0) @map("success_rows")
+  failedRows   Int      @default(0) @map("failed_rows")
+  requestedBy  Int?     @map("requested_by")
+  lockedBy     String?  @map("locked_by")
+  lockedAt     DateTime? @map("locked_at")
+  startedAt    DateTime? @map("started_at")
+  completedAt  DateTime? @map("completed_at")
+  error        Json?    @map("error")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  importData ImportData @relation(fields: [importIdNo], references: [importIdNo], onDelete: Cascade)
+
+  @@index([status, createdAt], name: "import_job_status_created_at_idx")
+  @@map("import_job")
+}
+
+model PuAttach {
+  puAttachNo  Int       @id @default(autoincrement()) @map("pu_attach_no")
+  puNo        Int?      @map("pu_no")
+  fileType    String?   @map("file_type")
+  docName     String?   @map("doc_name")
+  extension   String?   @map("extension")
+  url         String?   @map("url")
+  size        Int?      @map("size")
+  attachType  String?   @map("attach_type")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("pu_attach")
+}
+
+model EqContract {
+  eqContrNo   Int       @id @default(autoincrement()) @map("eq_contract_no")
+  contrNo     Int?      @map("contract_no")
+  eqNo        Int?      @map("eq_no")
+  puNo        Int?      @map("pu_no")
+  isActive    Boolean?  @default(true) @map("is_active")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+  companyNo   Int?      @map("company_no")
+  siteNo      Int?      @map("site_no")
+
+  contract Contract? @relation("EqContractToContract", fields: [contrNo], references: [contrNo])
+
+  @@map("eq_contract")
+}
+
+model PuType {
+  puTypeNo   Int      @id @default(autoincrement()) @map("pu_type_no")
+  puTypeCode String?  @map("pu_type_code")
+  puTypeName String?  @map("pu_type_name")
+  isActive   Boolean? @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("pu_type")
+}
+
+model PuGroup {
+  puGroupNo   Int      @id @default(autoincrement()) @map("pu_group_no")
+  puGroupCode String?  @map("pu_group_code")
+  puGroupName String?  @map("pu_group_name")
+  isActive    Boolean? @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("pu_group")
+}
+
+model PuStatus {
+  puStatusNo   Int      @id @default(autoincrement()) @map("pu_status_no")
+  puStatusCode String?  @map("pu_status_code")
+  puStatusName String?  @map("pu_status_name")
+  isActive     Boolean? @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("pu_status")
+}
+
+model PuCritical {
+  puCriticalNo   Int      @id @default(autoincrement()) @map("pu_critical_no")
+  puCriticalCode String?  @map("pu_critical_code")
+  puCriticalName String?  @map("pu_critical_name")
+  isActive       Boolean? @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("pu_critical")
+}
+
+model PuLocType {
+  puLocTypeNo   Int      @id @default(autoincrement()) @map("pu_loctype_no")
+  puLocTypeCode String?  @map("pu_loctype_code")
+  puLocTypeName String?  @map("pu_loctype_name")
+  isActive      Boolean? @default(true) @map("is_active")
+
+  createdBy   Int?      @map("created_by")
+  createdDate DateTime? @default(now()) @map("created_date")
+  updatedBy   Int?      @map("updated_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  deletedBy   Int?      @map("deleted_by")
+  deletedDate DateTime? @map("deleted_date")
+
+  siteNo    Int? @map("site_no")
+  companyNo Int? @map("company_no")
+
+  @@map("pu_loctype")
+}
+
+model TechData {
+  techNo      Int       @id @default(autoincrement()) @map("tech_No")
+  techCode    String?   @map("tech_Codee")
+  techName    String?   @map("tech_name")
+  techUnit    String?   @map("tech_unit")
+  isActive    Boolean?  @default(true) @map("is_active")
+  siteNo      Int?      @map("site_no")
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+  companyNo   Int?      @map("company_no")
+
+  @@map("tech_data")
+}
+
+model EqTypeTech {
+  eqTypeTechNo Int       @id @default(autoincrement()) @map("eq_type_tech_no")
+  eqTypeNo     Int?      @map("eq_type_no")
+  techNo       Int?      @map("tech_No")
+  techSeq      Int?      @map("tech_seq")
+  valueTech    String?   @map("value_tech")
+  isActive     Boolean?  @default(true) @map("is_active")
+  createdDate  DateTime? @default(now()) @map("created_date")
+  createdBy    Int?      @map("created_by")
+  updatedDate  DateTime? @updatedAt @map("updated_date")
+  updatedBy    Int?      @map("updated_by")
+  deletedDate  DateTime? @map("deleted_date")
+  deletedBy    Int?      @map("deleted_by")
+
+  @@map("eq_type_tech")
+}
+
+model FailureMode {
+  failureModeNo   Int       @id @default(autoincrement()) @map("failure_mode_no")
+  failureModeCode String?   @map("failure_mode_code")
+  failureModeName String?   @map("failure_mode_name")
+  eqTypeNo        Int?      @map("eq_type_no")
+  siteNo          Int?      @map("site_no")
+  companyNo       Int?      @map("company_no")
+  isActive        Boolean?  @default(true) @map("is_active")
+  createdDate     DateTime? @default(now()) @map("created_date")
+  createdBy       Int?      @default(0) @map("created_by")
+  updatedDate     DateTime? @updatedAt @map("updated_date")
+  updatedBy       Int?      @map("updated_by")
+  deletedDate     DateTime? @map("deleted_date")
+  deletedBy       Int?      @map("deleted_by")
+
+  @@map("failure_mode")
+}
+
+model FailureAction {
+  failureActionNo   Int      @id @default(autoincrement()) @map("failure_action_no")
+  failureActionCode String?  @map("failure_action_code") @db.VarChar(10)
+  failureActionName String?  @map("failure_action_name") @db.VarChar(150)
+  isActive          Boolean? @default(true) @map("is_active")
+  isOther           Boolean? @map("is_other")
+  eqTypeNo          Int?     @map("eq_type_no")
+  siteNo            Int?     @default(0) @map("site_no")
+  companyNo         Int?     @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("failure_actions")
+}
+
+model FailureCause {
+  failureModeNo    Int      @default(1) @map("failure_mode_no")
+  failureCauseNo   Int      @id @default(autoincrement()) @map("failure_cause_no")
+  failureCauseCode String?  @map("failure_cause_code") @db.VarChar(100)
+  failureCauseName String?  @map("failure_cause_name") @db.VarChar(200)
+  isActive         Boolean? @default(true) @map("is_active")
+  isOther          Boolean? @map("is_other")
+  eqTypeNo         Int?     @map("eq_type_no")
+  siteNo           Int?     @default(0) @map("site_no")
+  companyNo        Int?     @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("failure_causes")
+}
+
+model FailureEffect {
+  failureEffectNo   Int      @id @default(autoincrement()) @map("failure_effect_no")
+  failureEffectCode String?  @map("failure_effect_code") @db.VarChar(50)
+  failureEffectName String?  @map("failure_effect_name") @db.VarChar(200)
+  isActive          Boolean? @default(true) @map("is_active")
+  eqTypeNo          Int?     @map("eq_type_no")
+  siteNo            Int?     @default(0) @map("site_no")
+  companyNo         Int?     @map("company_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("failure_effect")
+}
+
+model FmecaComponent {
+  no       Int     @id @default(autoincrement()) @map("no")
+  eqNo     Int?    @map("eq_no")
+  partNo   Int?    @map("part_no")
+  partCode String? @map("part_code")
+  partName String? @map("part_name")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("rcm_fmeca_component")
+}
+
+model FmecaRecommend {
+  no           Int  @id @default(autoincrement()) @map("no")
+  eqNo         Int? @map("eq_no")
+  fmecaCauseNo Int? @map("fmeca_cause_no")
+
+  name  String?  @map("name")
+  type  String?  @map("type")
+  inUse Boolean? @default(false) @map("in_use")
+  state String?  @map("state")
+
+  beta                 Decimal? @map("beta")
+  eta                  Decimal? @map("eta")
+  production_plan      Int?     @map("production_plan")
+  production_plan_unit Int?     @map("production_plan_unit")
+  interval             Int?     @map("interval")
+  interval_unit        Int?     @map("interval_unit")
+  total_cost           Decimal? @map("total_cost")
+  availability         Decimal? @map("availibility")
+  reliability          Decimal? @map("reliability")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("rcm_fmeca_recommend")
+}
+
+model FmecaSeverity {
+  no    Int     @id @default(autoincrement()) @map("no")
+  name  String? @map("name")
+  value Int     @map("value")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  companyNo Int? @map("company_no")
+  siteNo    Int? @map("site_no")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("rcm_severity")
+}
+
+model FmecaOccurrence {
+  no    Int     @id @default(autoincrement()) @map("no")
+  name  String? @map("name")
+  value Int     @map("value")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  companyNo Int? @map("company_no")
+  siteNo    Int? @map("site_no")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("rcm_occurrence")
+}
+
+model FmecaDetection {
+  no    Int     @id @default(autoincrement()) @map("no")
+  name  String? @map("name")
+  value Int     @map("value")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  companyNo Int? @map("company_no")
+  siteNo    Int? @map("site_no")
+
+  @@index([companyNo])
+  @@index([siteNo])
+  @@map("rcm_detection")
+}
+
+model EqTypeComp {
+  eqTypeCompNo Int  @id @default(autoincrement()) @map("eq_type_comp_no")
+  eqNo         Int? @map("eq_no")
+  eqTypeNo     Int? @map("eq_type_no")
+  desc         Int? @map("desc")
+
+  createdBy Int? @map("created_by")
+  updatedBy Int? @map("updated_by")
+  deletedBy Int? @map("deleted_by")
+
+  @@map("eq_type_comp")
+}
+
+model FMECAFailureCause {
+  no                 Int  @id @default(autoincrement()) @map("no")
+  eqNo               Int? @map("eq_no")
+  fmecaFailureModeNo Int? @map("fmeca_failure_mode_no")
+  failureCauseNo     Int? @map("failure_cause_no")
+  severityNo         Int? @map("severity_no")
+  occurrenceNo       Int? @map("occurrence_no")
+  detectionNo        Int? @map("detection_no")
+  severityValue      Int? @map("severity_value")
+  occurrenceValue    Int? @map("occurrence_value")
+  detectionValue     Int? @map("detection_value")
+  rpn                Int? @map("rpn")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  eq Eq? @relation("EqToFMECAFailureCause", fields: [eqNo], references: [eqNo])
+
+  @@map("fmeca_failure_cause")
+}
+
+model FMECAFailureModes {
+  no               Int  @id @default(autoincrement()) @map("no")
+  eqNo             Int? @map("eq_no")
+  fmecaComponentNo Int? @map("fmeca_component_no")
+  failureModeNo    Int? @map("failure_mode_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("fmeca_failure_modes")
+}
+
+model FMECAEffects {
+  no                  Int  @id @default(autoincrement()) @map("no")
+  eqNo                Int? @map("eq_no")
+  fmecaFailureCauseNo Int? @map("fmeca_failure_cause_no")
+  failureEffectNo     Int? @map("failure_effect_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @default(0) @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  @@map("fmeca_effects")
+}
+
+model Dept {
+  deptNo   Int     @id @default(autoincrement()) @map("dept_no")
+  deptCode String? @map("dept_code") @db.VarChar(10)
+  deptName String? @map("dept_name") @db.VarChar(255)
+
+  maintainedEquipment Eq[] @relation("EqMaintDept")
+  maintainedPus       Pu[] @relation("PuMaintDept")
+  ownedPus            Pu[] @relation("PuOwnDept")
+
+  @@map("dept")
+}
+
+model Company {
+  companyNo   Int     @id @default(autoincrement()) @map("company_no")
+  companyCode String? @map("company_code") @db.VarChar(10)
+  companyName String? @map("company_name") @db.VarChar(255)
+
+  eqTypes EqType[] @relation("EqTypeCompany")
+
+  @@map("company")
+}
+
+model Site {
+  siteNo   Int     @id @default(autoincrement()) @map("site_no")
+  siteCode String? @map("site_code") @db.VarChar(10)
+  siteName String? @map("site_name") @db.VarChar(50)
+
+  eqTypes EqType[] @relation("EqTypeSite")
+
+  @@map("site")
+}
+
+model CostCenter {
+  costCenterNo   Int     @id @default(autoincrement()) @map("cost_center_no")
+  costCenterCode String? @map("cost_center_code")
+  costCenterName String? @map("cost_center_name") @db.VarChar(255)
+
+  pus Pu[] @relation("PuCostCenter")
+
+  @@map("cost_center")
+}
+
+model Contract {
+  contrNo   Int     @id @default(autoincrement()) @map("contr_no")
+  contrCode String? @map("contr_code")
+  contrName String? @map("contr_name") @db.VarChar(255)
+
+  eqContracts EqContract[] @relation("EqContractToContract")
+
+  @@map("contract")
+}
+
+model Wo {
+  woNo    Int       @id @default(autoincrement()) @map("wo_no")
+  woCode  String?   @map("wo_code")
+  woDate  DateTime? @map("wo_date")
+  problem String?
+  target  String?
+  eqNo    Int?      @map("eq_no")
+
+  createdDate DateTime? @default(now()) @map("created_date")
+  createdBy   Int?      @map("created_by")
+  updatedDate DateTime? @updatedAt @map("updated_date")
+  updatedBy   Int?      @map("updated_by")
+  deletedDate DateTime? @map("deleted_date")
+  deletedBy   Int?      @map("deleted_by")
+
+  equipment Eq? @relation("EqToWo", fields: [eqNo], references: [eqNo])
+
+  @@map("wo")
+}
+
+// ===========================================
+// CQRS Read Table: Failure Events
+// Denormalized for fast failure history queries
+// ===========================================
+
+model ReadFailureEvent {
+  id               Int       @id @default(autoincrement()) @map("id")
+
+  // Equipment (denormalized from local Eq + EqType)
+  eqNo             Int?      @map("eq_no")
+  eqCode           String?   @map("eq_code")
+  eqTypeNo         Int?      @map("eq_type_no")
+  eqTypeCode       String?   @map("eq_type_code")
+
+  // Work Order (from cedar7-wo via gRPC)
+  woNo             Int?      @map("wo_no")
+  woCode           String?   @map("wo_code")
+  woDate           DateTime? @map("wo_date")
+  woType           String?   @map("wo_type")  // "planned" | "unplanned"
+
+  // Failure Cause (denormalized from local FailureCause)
+  failureCauseNo   Int?      @map("failure_cause_no")
+  failureCauseCode String?   @map("failure_cause_code")
+  failureCauseName String?   @map("failure_cause_name")
+
+  // Scope / multi-tenancy
+  siteNo           Int?      @map("site_no")
+  companyNo        Int?      @map("company_no")
+
+  // Audit
+  createdDate      DateTime? @default(now()) @map("created_date")
+  updatedDate      DateTime? @updatedAt @map("updated_date")
+
+  @@unique([woNo])
+  @@index([eqCode])
+  @@index([eqTypeCode])
+  @@index([failureCauseCode])
+  @@index([woDate])
+  @@index([siteNo])
+  @@map("read_failure_event")
+}
+
